@@ -20,7 +20,7 @@ export function LangToggle() {
     <div
       role="group"
       aria-label={t('lang.label')}
-      className="inline-flex h-9 items-center rounded-lg border border-border-light bg-subtle-light p-0.5 dark:border-border-dark dark:bg-subtle-dark"
+      className="inline-flex h-9 items-center rounded-full border border-white/15 bg-white/5 p-0.5 dark:border-border-dark dark:bg-surface-dark"
     >
       {LANGUAGES.map((lang) => {
         const active = currentLang === lang.code
@@ -31,10 +31,10 @@ export function LangToggle() {
             onClick={() => handleSelect(lang.code)}
             aria-label={t(lang.ariaKey)}
             aria-pressed={active}
-            className={`rounded-md px-2.5 py-1 text-xs font-semibold tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-emerald-accent ${
+            className={`rounded-full px-2.5 py-1 text-xs font-semibold tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-emerald-accent ${
               active
-                ? 'bg-petrol-600 text-white shadow-xs dark:bg-petrol-600 dark:text-white'
-                : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
+                ? 'bg-emerald-accent text-white shadow-xs'
+                : 'text-petrol-100 hover:text-white dark:text-muted-dark dark:hover:text-white'
             }`}
           >
             {lang.label}

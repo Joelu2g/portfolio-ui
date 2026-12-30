@@ -22,10 +22,10 @@ export function AdminLoginPage() {
           <LockIcon className="h-5 w-5" />
         </div>
 
-        <h1 className="mt-4 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+        <h1 className="mt-4 text-2xl font-bold tracking-tight text-ink-light dark:text-ink-dark">
           {t('admin.loginTitle')}
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+        <p className="mt-2 text-sm leading-relaxed text-muted-light dark:text-muted-dark">
           {t('admin.loginSubtitle')}
         </p>
 
@@ -33,7 +33,7 @@ export function AdminLoginPage() {
           <div>
             <label
               htmlFor="admin-email"
-              className="block text-xs font-semibold tracking-wide text-slate-700 uppercase dark:text-slate-300"
+              className="block text-xs font-semibold tracking-wide text-ink-light uppercase dark:text-ink-dark"
             >
               {t('admin.emailLabel')}
             </label>
@@ -45,14 +45,14 @@ export function AdminLoginPage() {
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               placeholder={t('admin.emailPlaceholder')}
-              className="mt-1.5 block w-full rounded-lg border border-border-light bg-canvas-light px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-petrol-600 focus:outline-none dark:border-border-dark dark:bg-canvas-dark dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-emerald-accent"
+              className="mt-1.5 block w-full rounded-xl border border-border-light bg-canvas-light px-3.5 py-2.5 text-sm text-ink-light placeholder:text-muted-light/70 focus:border-petrol-600 focus:outline-none dark:border-border-dark dark:bg-canvas-dark dark:text-ink-dark dark:placeholder:text-muted-dark/70 dark:focus:border-emerald-accent"
             />
           </div>
 
           <div>
             <label
               htmlFor="admin-password"
-              className="block text-xs font-semibold tracking-wide text-slate-700 uppercase dark:text-slate-300"
+              className="block text-xs font-semibold tracking-wide text-ink-light uppercase dark:text-ink-dark"
             >
               {t('admin.passwordLabel')}
             </label>
@@ -64,14 +64,14 @@ export function AdminLoginPage() {
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               placeholder={t('admin.passwordPlaceholder')}
-              className="mt-1.5 block w-full rounded-lg border border-border-light bg-canvas-light px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-petrol-600 focus:outline-none dark:border-border-dark dark:bg-canvas-dark dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-emerald-accent"
+              className="mt-1.5 block w-full rounded-xl border border-border-light bg-canvas-light px-3.5 py-2.5 text-sm text-ink-light placeholder:text-muted-light/70 focus:border-petrol-600 focus:outline-none dark:border-border-dark dark:bg-canvas-dark dark:text-ink-dark dark:placeholder:text-muted-dark/70 dark:focus:border-emerald-accent"
             />
           </div>
 
           {submitted && (
             <p
               role="status"
-              className="rounded-lg border border-petrol-200 bg-petrol-50 px-3.5 py-2.5 text-xs leading-relaxed text-petrol-800 dark:border-petrol-700 dark:bg-petrol-900/60 dark:text-petrol-100"
+              className="rounded-xl border border-petrol-200 bg-petrol-50 px-3.5 py-2.5 text-xs leading-relaxed text-petrol-800 dark:border-petrol-700 dark:bg-petrol-900/60 dark:text-petrol-100"
             >
               {t('admin.pendingNotice')}
             </p>
@@ -79,7 +79,7 @@ export function AdminLoginPage() {
 
           <button
             type="submit"
-            className="w-full rounded-lg bg-petrol-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-petrol-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-accent"
+            className="w-full rounded-full bg-petrol-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-petrol-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-accent"
           >
             {t('admin.submit')}
           </button>
@@ -88,7 +88,7 @@ export function AdminLoginPage() {
         <div className="mt-6 border-t border-border-light pt-5 dark:border-border-dark">
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 transition-colors hover:text-petrol-600 dark:text-slate-400 dark:hover:text-emerald-accent"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-light transition-colors hover:text-petrol-600 dark:text-muted-dark dark:hover:text-emerald-accent"
           >
             <ArrowLeftIcon className="h-3.5 w-3.5" />
             <span>{t('admin.backToPortfolio')}</span>

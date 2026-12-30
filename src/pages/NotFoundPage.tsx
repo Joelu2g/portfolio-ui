@@ -10,15 +10,15 @@ export function NotFoundPage() {
       <span className="font-mono text-sm font-semibold text-emerald-accent">
         {t('notFound.code')}
       </span>
-      <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
+      <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink-light dark:text-ink-dark">
         {t('notFound.title')}
       </h1>
-      <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
+      <p className="mt-3 text-sm text-muted-light dark:text-muted-dark">
         {t('notFound.description')}
       </p>
       <Link
         to="/"
-        className="mt-6 inline-flex items-center gap-2 rounded-lg bg-petrol-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-petrol-700"
+        className="mt-6 inline-flex items-center gap-2 rounded-full bg-petrol-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-petrol-700"
       >
         <ArrowLeftIcon className="h-4 w-4" />
         <span>{t('notFound.backHome')}</span>

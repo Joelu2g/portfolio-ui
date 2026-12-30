@@ -1,11 +1,12 @@
 {
   "nav": {
-    "about": "About",
     "projects": "Projects",
-    "experience": "Experience",
     "skills": "Skills",
+    "about": "About",
+    "experience": "Background",
     "contact": "Contact",
     "admin": "Admin",
+    "hireMe": "Contact Me",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "primaryLabel": "Primary navigation"
@@ -22,45 +23,203 @@
     "switchToEn": "Switch interface to English"
   },
   "hero": {
-    "badge": "Dschang, Cameroon · Software Analyst & Developer @ Uni2Grow",
-    "name": "Armel Joël Songho",
-    "role": "Full-Stack Developer & Analyst · Java / Spring Boot & React / TypeScript",
-    "summary": "I design and ship reliable business applications: mobile payments (Notch Pay, Campay), AI integrations (Groq, Machine Learning), JasperReports pipelines, Open Hospital healthcare software, and automated E2E testing.",
-    "ctaProjects": "View projects",
-    "ctaContact": "Get in touch",
-    "ctaAdmin": "Admin Portal"
+    "badge": "Available · Dschang, Cameroon",
+    "greeting": "Armel Joël Songho — Full-Stack Developer & Analyst",
+    "titleStart": "Engineering",
+    "titleHighlight": "Full-Stack & AI",
+    "titleEnd": "Systems That Scale.",
+    "summary": "Software Analyst & Developer at Uni2Grow Cameroon and Master 1 Computer Science student (AI Track). I build reliable Java / Spring Boot & React / TypeScript applications: mobile payments (Notch Pay, Campay), JasperReports pipelines, Open Hospital systems, and automated E2E testing.",
+    "ctaProjects": "View Projects",
+    "ctaContact": "Get in Touch",
+    "credibility": "Uni2Grow Cameroon · Open Hospital · Master 1 Computer Science (AI)",
+    "cardHeader": "architecture.overview",
+    "cardRole": "Full-Stack & AI Software Engineer (in progress)",
+    "cardStatus": "In Production",
+    "cardFocusLabel": "Active Systems",
+    "cardStackLabel": "Core Stack"
   },
-  "sections": {
-    "about": {
-      "eyebrow": "About",
-      "title": "Pragmatic engineering, business analysis, and software quality",
-      "description": "Software Analyst & Developer at Uni2Grow Cameroon and Master 1 Computer Science student (AI Track), progressing toward an AI Software Engineer role with a strong focus on clean, verifiable, well-tested architectures."
+  "metrics": {
+    "projectsValue": "9",
+    "projectsLabel": "Documented Projects",
+    "productionValue": "3",
+    "productionLabel": "Live / Production Systems",
+    "domainsValue": "6",
+    "domainsLabel": "Technical Domains",
+    "languagesValue": "FR / EN",
+    "languagesLabel": "Bilingual Platform"
+  },
+  "projects": {
+    "eyebrow": "Featured Work",
+    "title": "Selected Projects",
+    "viewAll": "View on GitHub",
+    "otherTitle": "More Projects & Studies",
+    "viewDetails": "Technical Overview",
+    "status": {
+      "inProduction": "In Production",
+      "openSource": "Open Source",
+      "online": "Live · Oct. 2026",
+      "completed": "Completed",
+      "inAnalysis": "In Analysis",
+      "concept": "Concept"
     },
-    "projects": {
-      "eyebrow": "Projects & Work",
-      "title": "Documented work across production, open source, and AI",
-      "description": "U2gesco, Open Hospital Web & Desktop, Uni2Grow Family, Dschang Connect, Churn Prediction, EkoTrust, Dschang Signal, and PayStock."
-    },
-    "experience": {
-      "eyebrow": "Experience & Background",
-      "title": "Field deployment, industry work, and academic training",
-      "description": "Uni2Grow Cameroon (contract & pre-hiring internship), Foumban field deployment at Centre Médicalisé KUEKA, Open Hospital contributions, Master 1 in Computer Science (AI), and B.Sc. in Computer Science."
-    },
-    "skills": {
-      "eyebrow": "Skills",
-      "title": "Technical stack organized by domain",
-      "description": "Java / Spring Boot back-end, React / TypeScript front-end, PostgreSQL & Flyway, payment & AI integrations, manual and Cypress E2E testing, and developer tooling."
-    },
-    "contact": {
-      "eyebrow": "Contact",
-      "title": "Let's discuss an opportunity or collaboration",
-      "description": "Open to technical conversations, full-stack engineering roles, and applied AI collaborations."
+    "items": {
+      "u2gesco": {
+        "category": "Professional · Uni2Grow",
+        "title": "U2gesco",
+        "summary": "School management platform: Orange/MTN mobile payments via Notch Pay & Campay (verified live), multi-role Groq AI chatbot, Jira coordination, and task allocation tracking."
+      },
+      "openHospitalWeb": {
+        "category": "Open Source & Health",
+        "title": "Open Hospital Web",
+        "summary": "Web modernization around the gateway API: pharmacy and accounting modules, JasperReports reporting migration, and Cypress / TypeScript E2E test automation."
+      },
+      "uni2growFamily": {
+        "category": "Professional · Uni2Grow",
+        "title": "Uni2Grow Family",
+        "summary": "Community and alumni platform (formerly Uni2Grow Hub). Built the containerized Spring Boot reporting microservice using JasperReports, JSON payloads, and Docker."
+      },
+      "openHospitalDesktop": {
+        "title": "Open Hospital Desktop & Foumban",
+        "summary": "Patient follow-up module (filters, SQL permissions), JPA fixes, and v1.15 on-site deployment at Centre Médicalisé KUEKA (July 21–22, 2026)."
+      },
+      "dschangConnect": {
+        "title": "Dschang Connect",
+        "summary": "Civic and urban platform structured in 5 pillars (Inform, Guide, Act, Manage, Campus), currently in functional analysis and architecture modeling."
+      },
+      "churnPrediction": {
+        "title": "Churn Prediction",
+        "summary": "ML churn prediction pipeline (~243k train / ~104k test) built with Python, Pandas, Scikit-learn, XGBoost, LightGBM, and ROC AUC evaluation."
+      },
+      "ekotrust": {
+        "title": "EkoTrust",
+        "summary": "Trilingual prototype of verifiable 'economic passports' for entrepreneurs in the informal economy."
+      },
+      "dschangSignal": {
+        "title": "Dschang Signal",
+        "summary": "Citizen incident-reporting web application built with Spring Boot, React, and JWT authentication."
+      },
+      "paystock": {
+        "title": "PayStock",
+        "summary": "Hardware-store inventory platform using a microservices architecture: Spring Boot, Eureka, API Gateway, and JWT."
+      }
     }
+  },
+  "services": {
+    "eyebrow": "Skills",
+    "title": "What I Build",
+    "viewAll": "Full Background",
+    "items": {
+      "backend": {
+        "title": "Back-End & Architectures",
+        "description": "Secured REST APIs (JWT), microservices, Flyway migrations, PostgreSQL / MySQL persistence, and JasperReports reporting engines."
+      },
+      "frontend": {
+        "title": "Front-End & E2E Quality",
+        "description": "Responsive React 19 & TypeScript interfaces, sober Tailwind CSS styling, i18next localization, Cypress E2E suites, and functional QA."
+      },
+      "ai": {
+        "title": "Payments, Data & AI",
+        "description": "Notch Pay, Campay, and Groq API integrations, Machine Learning pipelines (Python, Scikit-learn, XGBoost, LightGBM), and Power BI dashboards."
+      }
+    }
+  },
+  "process": {
+    "eyebrow": "Process",
+    "title": "My Engineering Process",
+    "steps": {
+      "analysis": {
+        "title": "Analysis",
+        "description": "Business requirements, functional scope, and Jira planning."
+      },
+      "architecture": {
+        "title": "Architecture",
+        "description": "Versioned SQL schema, API contracts, and JWT security."
+      },
+      "development": {
+        "title": "Development",
+        "description": "Maintainable Java / Spring Boot & React / TypeScript code."
+      },
+      "quality": {
+        "title": "Testing & QA",
+        "description": "JUnit 5 integration tests, Cypress E2E, and thorough QA."
+      },
+      "deployment": {
+        "title": "Deployment",
+        "description": "Docker containers, SQL migrations, and on-site rollout."
+      }
+    }
+  },
+  "background": {
+    "eyebrow": "Background & About",
+    "title": "Experience & Education",
+    "experienceTitle": "Professional & Field Experience",
+    "educationTitle": "Education & Certifications",
+    "experiences": {
+      "uni2growCdd": {
+        "role": "Full-Stack Software Analyst & Developer (Contract)",
+        "org": "Uni2Grow Cameroon",
+        "period": "Oct. 2025 — Present",
+        "detail": "U2gesco (Notch Pay, Campay, Groq AI chatbot, Jira tracking & task allocation) and Uni2Grow Family reporting microservice."
+      },
+      "kueka": {
+        "role": "Field Mission — Open Hospital v1.15 Deployment",
+        "org": "Centre Médicalisé KUEKA · Foumban",
+        "period": "July 21–22, 2026",
+        "detail": "On-site deployment, SQL migration, permissions configuration, and authoring of the official mission report."
+      },
+      "openHospital": {
+        "role": "Open Source Contributor (Web & Desktop)",
+        "org": "Open Hospital",
+        "period": "2026 — Present",
+        "detail": "Patient follow-up module, JPA fixes, pharmacy/accounting modules, JasperReports reporting, and Cypress E2E tests."
+      },
+      "uni2growIntern": {
+        "role": "Full-Stack Developer Intern (Pre-Hiring)",
+        "org": "Uni2Grow Cameroon",
+        "period": "Apr. — Sept. 2025",
+        "detail": "Java / Spring Boot, React / TypeScript, PostgreSQL, and software QA leading directly to a contract role."
+      }
+    },
+    "educations": {
+      "master": {
+        "degree": "Master 1 in Computer Science — AI Track",
+        "school": "University of Dschang",
+        "period": "2025 — Ongoing",
+        "detail": "Artificial Intelligence, Machine Learning, data engineering, and intelligent software systems."
+      },
+      "licence": {
+        "degree": "B.Sc. in Computer Science",
+        "school": "University of Dschang",
+        "period": "2022 — 2025",
+        "detail": "Software engineering, algorithms, relational databases, networking, and web architectures."
+      },
+      "certs": {
+        "degree": "IBM Data Science & Power BI Certifications",
+        "school": "IBM · Business Intelligence",
+        "period": "2025",
+        "detail": "Data analysis with Python / Pandas, predictive modeling with Scikit-learn, and Power BI analytics."
+      }
+    }
+  },
+  "cta": {
+    "title": "Let's Build Something Reliable.",
+    "subtitle": "Have a software project, a Full-Stack / AI engineering opportunity, or a technical collaboration in mind? Let's talk.",
+    "emailButton": "Send an Email",
+    "copyButton": "Copy Email",
+    "copied": "Copied!"
   },
   "footer": {
     "tagline": "Full-Stack Developer & Analyst — Java / Spring Boot, React / TypeScript, Applied AI.",
-    "navigationTitle": "Navigation",
-    "contactTitle": "Contact & Links",
+    "navigationTitle": "Quick Links",
+    "expertiseTitle": "Expertise",
+    "expertiseItems": {
+      "fullstack": "Full-Stack Java / React",
+      "payments": "Mobile Payments & Reporting",
+      "ai": "Applied AI & ML",
+      "health": "Open Hospital & E2E QA"
+    },
+    "contactTitle": "Let's Connect",
+    "location": "Dschang, Cameroon",
     "copyEmail": "Copy email",
     "emailCopied": "Email copied",
     "adminAccess": "Administration",

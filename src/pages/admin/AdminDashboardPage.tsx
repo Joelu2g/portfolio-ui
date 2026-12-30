@@ -10,16 +10,16 @@ export function AdminDashboardPage() {
         <p className="font-mono text-xs font-semibold tracking-wider text-petrol-600 uppercase dark:text-emerald-accent">
           {t('admin.badge')}
         </p>
-        <h1 className="mt-2 text-2xl font-bold text-slate-900 dark:text-slate-50">
+        <h1 className="mt-2 text-2xl font-bold text-ink-light dark:text-ink-dark">
           {t('admin.dashboardTitle')}
         </h1>
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+        <p className="mt-2 text-sm text-muted-light dark:text-muted-dark">
           {t('admin.dashboardSubtitle')}
         </p>
         <div className="mt-6">
           <Link
             to="/admin/login"
-            className="inline-flex items-center rounded-lg border border-border-light px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-petrol-600 hover:text-petrol-600 dark:border-border-dark dark:text-slate-300 dark:hover:border-emerald-accent dark:hover:text-emerald-accent"
+            className="inline-flex items-center rounded-full border border-border-light bg-canvas-light px-4 py-2 text-sm font-medium text-ink-light transition-colors hover:border-petrol-600 hover:text-petrol-600 dark:border-border-dark dark:bg-subtle-dark dark:text-ink-dark dark:hover:border-emerald-accent dark:hover:text-emerald-accent"
           >
             {t('admin.logout')}
           </Link>
