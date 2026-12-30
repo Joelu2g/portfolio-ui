@@ -1,10 +1,29 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>portfolio-web</title>
+    <meta
+      name="description"
+      content="Portfolio d'Armel Joël Songho — Développeur Full-Stack & Analyste (Java / Spring Boot, React / TypeScript)"
+    />
+    <title>Armel Joël Songho — Développeur Full-Stack &amp; Analyste</title>
+    <script>
+      ;(function () {
+        try {
+          var stored = window.localStorage.getItem('portfolio-theme')
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+          var isDark = stored === 'dark' || (stored !== 'light' && prefersDark)
+          var root = document.documentElement
+          root.classList.toggle('dark', isDark)
+          root.setAttribute('data-theme', isDark ? 'dark' : 'light')
+          root.style.colorScheme = isDark ? 'dark' : 'light'
+        } catch (_err) {
+          // Ignore storage access errors in restricted browsing contexts
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
