@@ -1,0 +1,90 @@
+{
+  "nav": {
+    "about": "About",
+    "projects": "Projects",
+    "experience": "Experience",
+    "skills": "Skills",
+    "contact": "Contact",
+    "admin": "Admin",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "primaryLabel": "Primary navigation"
+  },
+  "theme": {
+    "switchToDark": "Switch to dark theme",
+    "switchToLight": "Switch to light theme",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "lang": {
+    "label": "Language selector",
+    "switchToFr": "Switch interface to French",
+    "switchToEn": "Switch interface to English"
+  },
+  "hero": {
+    "badge": "Dschang, Cameroon · Software Analyst & Developer @ Uni2Grow",
+    "name": "Armel Joël Songho",
+    "role": "Full-Stack Developer & Analyst · Java / Spring Boot & React / TypeScript",
+    "summary": "I design and ship reliable business applications: mobile payments (Notch Pay, Campay), AI integrations (Groq, Machine Learning), JasperReports pipelines, Open Hospital healthcare software, and automated E2E testing.",
+    "ctaProjects": "View projects",
+    "ctaContact": "Get in touch",
+    "ctaAdmin": "Admin Portal"
+  },
+  "sections": {
+    "about": {
+      "eyebrow": "About",
+      "title": "Pragmatic engineering, business analysis, and software quality",
+      "description": "Software Analyst & Developer at Uni2Grow Cameroon and Master 1 Computer Science student (AI Track), progressing toward an AI Software Engineer role with a strong focus on clean, verifiable, well-tested architectures."
+    },
+    "projects": {
+      "eyebrow": "Projects & Work",
+      "title": "Documented work across production, open source, and AI",
+      "description": "U2gesco, Open Hospital Web & Desktop, Uni2Grow Family, Dschang Connect, Churn Prediction, EkoTrust, Dschang Signal, and PayStock."
+    },
+    "experience": {
+      "eyebrow": "Experience & Background",
+      "title": "Field deployment, industry work, and academic training",
+      "description": "Uni2Grow Cameroon (contract & pre-hiring internship), Foumban field deployment at Centre Médicalisé KUEKA, Open Hospital contributions, Master 1 in Computer Science (AI), and B.Sc. in Computer Science."
+    },
+    "skills": {
+      "eyebrow": "Skills",
+      "title": "Technical stack organized by domain",
+      "description": "Java / Spring Boot back-end, React / TypeScript front-end, PostgreSQL & Flyway, payment & AI integrations, manual and Cypress E2E testing, and developer tooling."
+    },
+    "contact": {
+      "eyebrow": "Contact",
+      "title": "Let's discuss an opportunity or collaboration",
+      "description": "Open to technical conversations, full-stack engineering roles, and applied AI collaborations."
+    }
+  },
+  "footer": {
+    "tagline": "Full-Stack Developer & Analyst — Java / Spring Boot, React / TypeScript, Applied AI.",
+    "navigationTitle": "Navigation",
+    "contactTitle": "Contact & Links",
+    "copyEmail": "Copy email",
+    "emailCopied": "Email copied",
+    "adminAccess": "Administration",
+    "rights": "All rights reserved."
+  },
+  "admin": {
+    "badge": "Secured Back-Office",
+    "loginTitle": "Administrator Sign In",
+    "loginSubtitle": "Manage projects, experiences, education, skills, and incoming messages.",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "songhojoel3@gmail.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "••••••••",
+    "submit": "Sign in",
+    "pendingNotice": "JWT authentication will be wired to the backend API (/api/auth/login) in the security step.",
+    "backToPortfolio": "Back to portfolio",
+    "dashboardTitle": "Dashboard",
+    "dashboardSubtitle": "Overview of the portfolio administration workspace.",
+    "logout": "Sign out"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Page not found",
+    "description": "The requested page does not exist or has been moved.",
+    "backHome": "Back to home"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "nav": {
+    "about": "À propos",
+    "projects": "Projets",
+    "experience": "Parcours",
+    "skills": "Compétences",
+    "contact": "Contact",
+    "admin": "Admin",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "primaryLabel": "Navigation principale"
+  },
+  "theme": {
+    "switchToDark": "Activer le thème sombre",
+    "switchToLight": "Activer le thème clair",
+    "light": "Clair",
+    "dark": "Sombre"
+  },
+  "lang": {
+    "label": "Sélection de la langue",
+    "switchToFr": "Passer l'interface en français",
+    "switchToEn": "Passer l'interface en anglais"
+  },
+  "hero": {
+    "badge": "Dschang, Cameroun · Analyste Développeur @ Uni2Grow",
+    "name": "Armel Joël Songho",
+    "role": "Développeur Full-Stack & Analyste · Java / Spring Boot & React / TypeScript",
+    "summary": "Je conçois et déploie des applications métier fiables : paiements mobiles (Notch Pay, Campay), intégrations IA (Groq, Machine Learning), reporting JasperReports, systèmes hospitaliers Open Hospital et tests E2E automatisés.",
+    "ctaProjects": "Voir mes projets",
+    "ctaContact": "Me contacter",
+    "ctaAdmin": "Espace Admin"
+  },
+  "sections": {
+    "about": {
+      "eyebrow": "À propos",
+      "title": "Ingénierie pragmatique, analyse métier et qualité logicielle",
+      "description": "Analyste Développeur chez Uni2Grow Cameroun et étudiant en Master 1 Informatique (parcours Intelligence Artificielle), j'évolue vers le rôle d'AI Software Engineer avec un fort attachement aux architectures propres, vérifiables et testées."
+    },
+    "projects": {
+      "eyebrow": "Projets & Réalisations",
+      "title": "Réalisations documentées en production, open source et IA",
+      "description": "U2gesco, Open Hospital Web & Desktop, Uni2Grow Family, Dschang Connect, Churn Prediction, EkoTrust, Dschang Signal et PayStock."
+    },
+    "experience": {
+      "eyebrow": "Expériences & Parcours",
+      "title": "Expérience terrain, entreprise et formation académique",
+      "description": "Uni2Grow Cameroun (CDD et stage pré-embauche), mission terrain au Centre Médicalisé KUEKA de Foumban, contributions Open Hospital, Master 1 Informatique (IA) et Licence en Informatique."
+    },
+    "skills": {
+      "eyebrow": "Compétences",
+      "title": "Stack technique structurée par domaine",
+      "description": "Back-end Java / Spring Boot, Front-end React / TypeScript, PostgreSQL & Flyway, intégrations paiement & IA, tests manuels et E2E Cypress, outillage DevOps."
+    },
+    "contact": {
+      "eyebrow": "Contact",
+      "title": "Discutons d'une opportunité ou d'une collaboration",
+      "description": "Disponible pour des échanges techniques, des opportunités d'emploi ou des collaborations autour du développement Full-Stack et de l'IA appliquée."
+    }
+  },
+  "footer": {
+    "tagline": "Développeur Full-Stack & Analyste — Java / Spring Boot, React / TypeScript, IA appliquée.",
+    "navigationTitle": "Navigation",
+    "contactTitle": "Contact & Réseaux",
+    "copyEmail": "Copier l'email",
+    "emailCopied": "Email copié",
+    "adminAccess": "Administration",
+    "rights": "Tous droits réservés."
+  },
+  "admin": {
+    "badge": "Back-office sécurisé",
+    "loginTitle": "Connexion Administrateur",
+    "loginSubtitle": "Accédez à la gestion des projets, expériences, formations, compétences et messages.",
+    "emailLabel": "Adresse email",
+    "emailPlaceholder": "songhojoel3@gmail.com",
+    "passwordLabel": "Mot de passe",
+    "passwordPlaceholder": "••••••••",
+    "submit": "Se connecter",
+    "pendingNotice": "L'authentification JWT sera reliée à l'API back-end (/api/auth/login) lors de l'étape sécurité.",
+    "backToPortfolio": "Retour au portfolio",
+    "dashboardTitle": "Tableau de bord",
+    "dashboardSubtitle": "Vue d'ensemble de l'espace d'administration du portfolio.",
+    "logout": "Déconnexion"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Page introuvable",
+    "description": "La page demandée n'existe pas ou a été déplacée.",
+    "backHome": "Retour à l'accueil"
+  }
+}
