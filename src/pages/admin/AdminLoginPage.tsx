@@ -1,0 +1,100 @@
+import { useState } from 'react'
+import type { FormEvent } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
+import { ArrowLeftIcon, LockIcon } from '../../components/Icons'
+
+export function AdminLoginPage() {
+  const { t } = useTranslation()
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [submitted, setSubmitted] = useState(false)
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    setSubmitted(true)
+  }
+
+  return (
+    <div className="flex flex-1 items-center justify-center px-4 py-12 sm:px-6">
+      <div className="w-full max-w-md rounded-2xl border border-border-light bg-surface-light p-6 shadow-xs transition-colors dark:border-border-dark dark:bg-surface-dark sm:p-8">
+        <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-petrol-600 text-white">
+          <LockIcon className="h-5 w-5" />
+        </div>
+
+        <h1 className="mt-4 text-2xl font-bold tracking-tight text-ink-light dark:text-ink-dark">
+          {t('admin.loginTitle')}
+        </h1>
+        <p className="mt-2 text-sm leading-relaxed text-muted-light dark:text-muted-dark">
+          {t('admin.loginSubtitle')}
+        </p>
+
+        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+          <div>
+            <label
+              htmlFor="admin-email"
+              className="block text-xs font-semibold tracking-wide text-ink-light uppercase dark:text-ink-dark"
+            >
+              {t('admin.emailLabel')}
+            </label>
+            <input
+              id="admin-email"
+              type="email"
+              required
+              autoComplete="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              placeholder={t('admin.emailPlaceholder')}
+              className="mt-1.5 block w-full rounded-xl border border-border-light bg-canvas-light px-3.5 py-2.5 text-sm text-ink-light placeholder:text-muted-light/70 focus:border-petrol-600 focus:outline-none dark:border-border-dark dark:bg-canvas-dark dark:text-ink-dark dark:placeholder:text-muted-dark/70 dark:focus:border-emerald-accent"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="admin-password"
+              className="block text-xs font-semibold tracking-wide text-ink-light uppercase dark:text-ink-dark"
+            >
+              {t('admin.passwordLabel')}
+            </label>
+            <input
+              id="admin-password"
+              type="password"
+              required
+              autoComplete="current-password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              placeholder={t('admin.passwordPlaceholder')}
+              className="mt-1.5 block w-full rounded-xl border border-border-light bg-canvas-light px-3.5 py-2.5 text-sm text-ink-light placeholder:text-muted-light/70 focus:border-petrol-600 focus:outline-none dark:border-border-dark dark:bg-canvas-dark dark:text-ink-dark dark:placeholder:text-muted-dark/70 dark:focus:border-emerald-accent"
+            />
+          </div>
+
+          {submitted && (
+            <p
+              role="status"
+              className="rounded-xl border border-petrol-200 bg-petrol-50 px-3.5 py-2.5 text-xs leading-relaxed text-petrol-800 dark:border-petrol-700 dark:bg-petrol-900/60 dark:text-petrol-100"
+            >
+              {t('admin.pendingNotice')}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            className="w-full rounded-full bg-petrol-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-petrol-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-accent"
+          >
+            {t('admin.submit')}
+          </button>
+        </form>
+
+        <div className="mt-6 border-t border-border-light pt-5 dark:border-border-dark">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-light transition-colors hover:text-petrol-600 dark:text-muted-dark dark:hover:text-emerald-accent"
+          >
+            <ArrowLeftIcon className="h-3.5 w-3.5" />
+            <span>{t('admin.backToPortfolio')}</span>
+          </Link>
+        </div>
+      </div>
+    </div>
+  )
+}

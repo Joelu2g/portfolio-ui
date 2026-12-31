@@ -1,0 +1,180 @@
+{
+  "meta": {
+    "title": "Portfolio",
+    "description": "Portfolio professionnel bilingue administré depuis le back-office."
+  },
+  "common": {
+    "brandFallback": "Portfolio",
+    "loading": "Chargement des données du portfolio...",
+    "errorTitle": "Impossible de charger les données",
+    "errorDescription": "Vérifiez que l'API back-end est démarrée ou réessayez dans un instant.",
+    "retry": "Réessayer",
+    "present": "Aujourd'hui",
+    "configureInAdmin": "Configurer depuis l'administration",
+    "close": "Fermer"
+  },
+  "nav": {
+    "about": "À propos",
+    "projects": "Projets",
+    "experience": "Parcours",
+    "skills": "Compétences",
+    "contact": "Contact",
+    "admin": "Admin",
+    "hireMe": "Me contacter",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "primaryLabel": "Navigation principale"
+  },
+  "theme": {
+    "switchToDark": "Activer le thème sombre",
+    "switchToLight": "Activer le thème clair",
+    "light": "Clair",
+    "dark": "Sombre"
+  },
+  "lang": {
+    "label": "Sélection de la langue",
+    "switchToFr": "Passer l'interface en français",
+    "switchToEn": "Passer l'interface en anglais"
+  },
+  "availability": {
+    "OPEN_TO_OPPORTUNITIES": "Ouvert aux opportunités",
+    "AVAILABLE": "Disponible",
+    "BUSY": "En mission",
+    "UNAVAILABLE": "Indisponible"
+  },
+  "hero": {
+    "emptyTitle": "Profil en cours de configuration",
+    "emptySubtitle": "Renseignez votre nom, titre, biographie et CV depuis l'espace d'administration pour publier votre profil.",
+    "ctaProjects": "Voir les projets",
+    "ctaContact": "Me contacter",
+    "downloadCv": "Télécharger le CV (PDF)",
+    "cardHeader": "portfolio.overview",
+    "cardStatusActive": "En ligne",
+    "cardStatusEmpty": "À configurer",
+    "cardFeaturedLabel": "Projets mis en avant",
+    "cardFeaturedEmpty": "Aucun projet mis en avant pour le moment.",
+    "cardStackLabel": "Compétences clés",
+    "cardStackEmpty": "Ajoutez vos compétences depuis l'administration."
+  },
+  "metrics": {
+    "projectsLabel": "Projets publiés",
+    "featuredLabel": "Projets vedettes",
+    "experiencesLabel": "Expériences",
+    "skillsLabel": "Compétences"
+  },
+  "about": {
+    "eyebrow": "À propos",
+    "title": "Présentation",
+    "empty": "Aucune biographie renseignée pour le moment."
+  },
+  "projects": {
+    "eyebrow": "Réalisations",
+    "title": "Projets",
+    "featuredTitle": "Projets vedettes",
+    "otherTitle": "Autres projets",
+    "allCategories": "Tous",
+    "searchPlaceholder": "Rechercher par titre ou technologie...",
+    "searchLabel": "Rechercher un projet",
+    "viewDetails": "Voir les détails",
+    "roleLabel": "Rôle",
+    "stackLabel": "Technologies",
+    "sourceCode": "Code source",
+    "liveDemo": "Démo en ligne",
+    "empty": "Aucun projet publié pour le moment. Ajoutez vos projets depuis l'espace d'administration.",
+    "noMatch": "Aucun projet ne correspond à votre recherche.",
+    "resetFilters": "Réinitialiser les filtres",
+    "categories": {
+      "PROFESSIONAL": "Professionnel",
+      "OPEN_SOURCE_HEALTH": "Open Source & Santé",
+      "DATA_AI": "Data & IA",
+      "CONCEPTS_ANALYSIS": "Concepts & Analyse",
+      "ACADEMIC": "Académique"
+    },
+    "status": {
+      "IN_PRODUCTION": "En production",
+      "ONLINE": "En ligne",
+      "IN_PROGRESS": "En cours",
+      "IN_ANALYSIS": "En analyse",
+      "OPEN_SOURCE": "Open Source",
+      "COMPLETED": "Réalisé",
+      "CONCEPT": "Concept"
+    }
+  },
+  "skills": {
+    "eyebrow": "Compétences",
+    "title": "Domaines techniques",
+    "empty": "Aucune compétence publiée pour le moment. Ajoutez vos compétences depuis l'administration.",
+    "categories": {
+      "BACKEND": "Back-end",
+      "FRONTEND": "Front-end",
+      "DATABASE": "Bases de données",
+      "INTEGRATIONS_AI": "Intégrations & IA",
+      "TESTING_QUALITY": "Tests & Qualité",
+      "TOOLS": "Outils & DevOps"
+    }
+  },
+  "background": {
+    "eyebrow": "Parcours",
+    "title": "Expériences & Formations",
+    "experienceTitle": "Expériences professionnelles",
+    "educationTitle": "Formations & Certifications",
+    "emptyExperiences": "Aucune expérience publiée pour le moment.",
+    "emptyEducations": "Aucune formation publiée pour le moment.",
+    "experienceTypes": {
+      "FULL_TIME": "CDI",
+      "CONTRACT": "CDD / Contrat",
+      "INTERNSHIP": "Stage",
+      "FIELD_MISSION": "Mission terrain",
+      "FREELANCE": "Freelance"
+    }
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Discutons de votre projet",
+    "subtitle": "Une opportunité, un projet ou une collaboration ? Envoyez un message directement via le formulaire.",
+    "nameLabel": "Nom complet",
+    "namePlaceholder": "Votre nom",
+    "emailLabel": "Adresse email",
+    "emailPlaceholder": "vous@exemple.com",
+    "subjectLabel": "Objet",
+    "subjectPlaceholder": "Objet de votre message",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Décrivez votre besoin ou votre proposition...",
+    "submit": "Envoyer le message",
+    "sending": "Envoi en cours...",
+    "success": "Votre message a bien été envoyé. Merci !",
+    "error": "Impossible d'envoyer le message pour le moment. Réessayez plus tard.",
+    "emailButton": "Envoyer un email",
+    "copyButton": "Copier l'email",
+    "copied": "Copié !"
+  },
+  "footer": {
+    "navigationTitle": "Navigation",
+    "contactTitle": "Contact",
+    "copyEmail": "Copier l'email",
+    "emailCopied": "Email copié",
+    "adminAccess": "Administration",
+    "rights": "Tous droits réservés."
+  },
+  "admin": {
+    "badge": "Back-office sécurisé",
+    "loginTitle": "Connexion Administrateur",
+    "loginSubtitle": "Accédez à la gestion du profil, des projets, expériences, formations, compétences et messages.",
+    "emailLabel": "Adresse email",
+    "emailPlaceholder": "admin@exemple.com",
+    "passwordLabel": "Mot de passe",
+    "passwordPlaceholder": "••••••••",
+    "submit": "Se connecter",
+    "pendingNotice": "L'authentification JWT sera reliée à l'API back-end (/api/auth/login) lors de l'étape sécurité.",
+    "backToPortfolio": "Retour au portfolio",
+    "dashboardTitle": "Tableau de bord",
+    "dashboardSubtitle": "Vue d'ensemble de l'espace d'administration du portfolio.",
+    "logout": "Déconnexion"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Page introuvable",
+    "description": "La page demandée n'existe pas ou a été déplacée.",
+    "backHome": "Retour à l'accueil"
+  }
+}
