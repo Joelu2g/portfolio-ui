@@ -1,18 +1,36 @@
+import axios from 'axios'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { ArrowLeftIcon, LockIcon } from '../../components/Icons'
+import { loginAdmin } from '../../services/authService'
 
 export function AdminLoginPage() {
   const { t } = useTranslation()
+  const navigate = useNavigate()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [submitted, setSubmitted] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    setSubmitted(true)
+    setSubmitting(true)
+    setErrorMessage(null)
+
+    try {
+      await loginAdmin({ email: email.trim(), password })
+      void navigate('/admin/dashboard', { replace: true })
+    } catch (error: unknown) {
+      if (axios.isAxiosError<{ message?: string }>(error) && error.response?.data?.message) {
+        setErrorMessage(error.response.data.message)
+      } else {
+        setErrorMessage(t('admin.loginError'))
+      }
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -29,7 +47,7 @@ export function AdminLoginPage() {
           {t('admin.loginSubtitle')}
         </p>
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+        <form onSubmit={(event) => void handleSubmit(event)} className="mt-6 space-y-4">
           <div>
             <label
               htmlFor="admin-email"
@@ -68,20 +86,21 @@ export function AdminLoginPage() {
             />
           </div>
 
-          {submitted && (
+          {errorMessage && (
             <p
-              role="status"
-              className="rounded-xl border border-petrol-200 bg-petrol-50 px-3.5 py-2.5 text-xs leading-relaxed text-petrol-800 dark:border-petrol-700 dark:bg-petrol-900/60 dark:text-petrol-100"
+              role="alert"
+              className="rounded-xl border border-red-400/40 bg-red-500/10 px-3.5 py-2.5 text-xs leading-relaxed text-red-700 dark:text-red-300"
             >
-              {t('admin.pendingNotice')}
+              {errorMessage}
             </p>
           )}
 
           <button
             type="submit"
-            className="w-full rounded-full bg-petrol-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-petrol-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-accent"
+            disabled={submitting}
+            className="w-full rounded-full bg-petrol-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-petrol-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-accent disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {t('admin.submit')}
+            {submitting ? t('admin.submitting') : t('admin.submit')}
           </button>
         </form>
 

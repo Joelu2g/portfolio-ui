@@ -1,13 +1,13 @@
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-import { clearAuthToken } from '../../services/api'
+import { logoutAdmin } from '../../services/authService'
 
 export function AdminDashboardPage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
 
-  const handleLogout = () => {
-    clearAuthToken()
+  const handleLogout = async () => {
+    await logoutAdmin()
     void navigate('/admin/login', { replace: true })
   }
 
@@ -26,7 +26,7 @@ export function AdminDashboardPage() {
         <div className="mt-6">
           <button
             type="button"
-            onClick={handleLogout}
+            onClick={() => void handleLogout()}
             className="inline-flex items-center rounded-full border border-border-light bg-canvas-light px-4 py-2 text-sm font-medium text-ink-light transition-colors hover:border-petrol-600 hover:text-petrol-600 dark:border-border-dark dark:bg-subtle-dark dark:text-ink-dark dark:hover:border-emerald-accent dark:hover:text-emerald-accent"
           >
             {t('admin.logout')}

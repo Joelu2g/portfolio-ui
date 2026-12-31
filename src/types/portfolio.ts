@@ -252,10 +252,21 @@ export interface AuthLoginRequest {
 
 export interface AuthLoginResponse {
   token: string
+  refreshToken?: string
   tokenType?: string
   expiresIn?: number
+  refreshExpiresIn?: number
   email?: string
   role?: Role
+}
+
+export interface RefreshTokenRequest {
+  refreshToken?: string
+}
+
+export interface ChangePasswordRequest {
+  currentPassword: string
+  newPassword: string
 }
 
 export interface DashboardStats {

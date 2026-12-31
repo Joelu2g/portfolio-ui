@@ -5,6 +5,7 @@ import {
   getInitials,
   groupSkillsByCategory,
   isAdminRequestUrl,
+  isAuthenticatedRequestUrl,
   matchesProjectFilters,
   normalizeLanguage,
   parseTechStack,
@@ -52,13 +53,20 @@ describe('portfolio utilities', () => {
     expect(sameMonth).not.toContain('—')
   })
 
-  it('identifies admin API URLs accurately', () => {
+  it('identifies admin and authenticated API URLs accurately', () => {
     expect(isAdminRequestUrl('/admin/projects')).toBe(true)
     expect(isAdminRequestUrl('admin/profile')).toBe(true)
     expect(isAdminRequestUrl('http://localhost:8080/api/admin/skills')).toBe(true)
     expect(isAdminRequestUrl('/public/projects')).toBe(false)
     expect(isAdminRequestUrl('/auth/login')).toBe(false)
     expect(isAdminRequestUrl(undefined)).toBe(false)
+
+    expect(isAuthenticatedRequestUrl('/admin/projects')).toBe(true)
+    expect(isAuthenticatedRequestUrl('/auth/me')).toBe(true)
+    expect(isAuthenticatedRequestUrl('/auth/change-password')).toBe(true)
+    expect(isAuthenticatedRequestUrl('/auth/login')).toBe(false)
+    expect(isAuthenticatedRequestUrl('/auth/refresh')).toBe(false)
+    expect(isAuthenticatedRequestUrl('/public/profile')).toBe(false)
   })
 
   it('filters projects by category and search query across skills and localized text', () => {

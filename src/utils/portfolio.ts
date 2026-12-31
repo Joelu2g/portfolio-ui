@@ -111,6 +111,24 @@ export function isAdminRequestUrl(url: string | undefined): boolean {
   )
 }
 
+export function isAuthenticatedRequestUrl(url: string | undefined): boolean {
+  if (!url) {
+    return false
+  }
+  if (isAdminRequestUrl(url)) {
+    return true
+  }
+  const trimmed = url.trim().toLowerCase().split('?')[0]
+  return (
+    trimmed === '/auth/me' ||
+    trimmed === 'auth/me' ||
+    trimmed.endsWith('/auth/me') ||
+    trimmed === '/auth/change-password' ||
+    trimmed === 'auth/change-password' ||
+    trimmed.endsWith('/auth/change-password')
+  )
+}
+
 export function matchesProjectFilters(
   project: Project,
   category: ProjectCategory | 'ALL',
