@@ -1,13 +1,8 @@
-import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import { describe, it } from 'node:test'
+import { describe, expect, it } from 'vitest'
+import en from '../src/i18n/locales/en.json'
+import fr from '../src/i18n/locales/fr.json'
 
 type JsonRecord = Record<string, unknown>
-
-function loadLocale(relativePath: string): JsonRecord {
-  const fileUrl = new URL(relativePath, import.meta.url)
-  return JSON.parse(readFileSync(fileUrl, 'utf8')) as JsonRecord
-}
 
 function flattenKeys(obj: JsonRecord, prefix = ''): string[] {
   const keys: string[] = []
@@ -32,23 +27,21 @@ function getValueAtPath(obj: JsonRecord, path: string): unknown {
 }
 
 describe('i18n locale files (FR / EN)', () => {
-  const fr = loadLocale('../src/i18n/locales/fr.json')
-  const en = loadLocale('../src/i18n/locales/en.json')
+  const frRecord = fr as JsonRecord
+  const enRecord = en as JsonRecord
 
   it('keeps identical key structures between fr.json and en.json', () => {
-    const frKeys = flattenKeys(fr)
-    const enKeys = flattenKeys(en)
-    assert.deepEqual(frKeys, enKeys)
+    expect(flattenKeys(frRecord)).toEqual(flattenKeys(enRecord))
   })
 
   it('has non-empty string values for all translation keys', () => {
-    for (const key of flattenKeys(fr)) {
-      const frValue = getValueAtPath(fr, key)
-      const enValue = getValueAtPath(en, key)
-      assert.equal(typeof frValue, 'string', `fr.${key} must be a string`)
-      assert.equal(typeof enValue, 'string', `en.${key} must be a string`)
-      assert.ok((frValue as string).trim().length > 0, `fr.${key} must not be empty`)
-      assert.ok((enValue as string).trim().length > 0, `en.${key} must not be empty`)
+    for (const key of flattenKeys(frRecord)) {
+      const frValue = getValueAtPath(frRecord, key)
+      const enValue = getValueAtPath(enRecord, key)
+      expect(typeof frValue, `fr.${key} must be a string`).toBe('string')
+      expect(typeof enValue, `en.${key} must be a string`).toBe('string')
+      expect((frValue as string).trim().length, `fr.${key} must not be empty`).toBeGreaterThan(0)
+      expect((enValue as string).trim().length, `en.${key} must not be empty`).toBeGreaterThan(0)
     }
   })
 
@@ -80,17 +73,17 @@ describe('i18n locale files (FR / EN)', () => {
     ]
 
     for (const key of requiredKeys) {
-      assert.ok(getValueAtPath(fr, key), `Missing French label for ${key}`)
-      assert.ok(getValueAtPath(en, key), `Missing English label for ${key}`)
+      expect(getValueAtPath(frRecord, key), `Missing French label for ${key}`).toBeTruthy()
+      expect(getValueAtPath(enRecord, key), `Missing English label for ${key}`).toBeTruthy()
     }
   })
 
   it('does not embed hardcoded personal portfolio entries in UI translation files', () => {
-    assert.equal(getValueAtPath(fr, 'projects.items'), undefined)
-    assert.equal(getValueAtPath(en, 'projects.items'), undefined)
-    assert.equal(getValueAtPath(fr, 'background.experiences'), undefined)
-    assert.equal(getValueAtPath(en, 'background.experiences'), undefined)
-    assert.equal(getValueAtPath(fr, 'background.educations'), undefined)
-    assert.equal(getValueAtPath(en, 'background.educations'), undefined)
+    expect(getValueAtPath(frRecord, 'projects.items')).toBeUndefined()
+    expect(getValueAtPath(enRecord, 'projects.items')).toBeUndefined()
+    expect(getValueAtPath(frRecord, 'background.experiences')).toBeUndefined()
+    expect(getValueAtPath(enRecord, 'background.experiences')).toBeUndefined()
+    expect(getValueAtPath(frRecord, 'background.educations')).toBeUndefined()
+    expect(getValueAtPath(enRecord, 'background.educations')).toBeUndefined()
   })
 })
