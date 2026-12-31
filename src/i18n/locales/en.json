@@ -164,6 +164,8 @@
     "emailPlaceholder": "admin@example.com",
     "passwordLabel": "Password",
     "passwordPlaceholder": "••••••••",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
     "submit": "Sign in",
     "submitting": "Signing in...",
     "loginError": "Invalid credentials or server unavailable.",

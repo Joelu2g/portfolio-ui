@@ -164,6 +164,8 @@
     "emailPlaceholder": "admin@exemple.com",
     "passwordLabel": "Mot de passe",
     "passwordPlaceholder": "••••••••",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
     "submit": "Se connecter",
     "submitting": "Connexion en cours...",
     "loginError": "Identifiants invalides ou serveur indisponible.",
