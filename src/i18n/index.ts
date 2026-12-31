@@ -23,6 +23,17 @@ function detectInitialLanguage(): Language {
   return 'fr'
 }
 
+function syncDocumentMetadata(lang: Language): void {
+  if (typeof document === 'undefined') {
+    return
+  }
+  document.documentElement.lang = lang
+  const description = document.querySelector('meta[name="description"]')
+  if (description) {
+    description.setAttribute('content', i18n.t('meta.description', { lng: lang }))
+  }
+}
+
 const initialLanguage = detectInitialLanguage()
 
 void i18n.use(initReactI18next).init({
@@ -38,15 +49,11 @@ void i18n.use(initReactI18next).init({
   },
 })
 
-if (typeof document !== 'undefined') {
-  document.documentElement.lang = initialLanguage
-}
+syncDocumentMetadata(initialLanguage)
 
 i18n.on('languageChanged', (lng) => {
   const normalized: Language = lng.startsWith('en') ? 'en' : 'fr'
-  if (typeof document !== 'undefined') {
-    document.documentElement.lang = normalized
-  }
+  syncDocumentMetadata(normalized)
   try {
     window.localStorage.setItem(LANG_STORAGE_KEY, normalized)
   } catch {

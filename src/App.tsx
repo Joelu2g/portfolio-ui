@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { ProtectedRoute } from './components/ProtectedRoute'
 import { ThemeProvider } from './context/ThemeContext'
 import { AdminLayout } from './layouts/AdminLayout'
 import { PublicLayout } from './layouts/PublicLayout'
@@ -20,7 +21,9 @@ export function App() {
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<Navigate to="/admin/login" replace />} />
             <Route path="login" element={<AdminLoginPage />} />
-            <Route path="dashboard" element={<AdminDashboardPage />} />
+            <Route element={<ProtectedRoute />}>
+              <Route path="dashboard" element={<AdminDashboardPage />} />
+            </Route>
             <Route path="*" element={<Navigate to="/admin/login" replace />} />
           </Route>
         </Routes>

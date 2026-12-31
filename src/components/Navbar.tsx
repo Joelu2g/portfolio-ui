@@ -1,23 +1,42 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
+import { usePortfolio } from '../context/portfolio-context'
+import { getInitials } from '../utils/portfolio'
 import { ArrowRightIcon, CloseIcon, LockIcon, MenuIcon } from './Icons'
 import { LangToggle } from './LangToggle'
 import { ThemeToggle } from './ThemeToggle'
 
 const NAV_LINKS = [
-  { href: '/#projects', key: 'nav.projects' },
-  { href: '/#skills', key: 'nav.skills' },
-  { href: '/#about', key: 'nav.about' },
-  { href: '/#experience', key: 'nav.experience' },
-  { href: '/#contact', key: 'nav.contact' },
+  { to: '/#about', key: 'nav.about' },
+  { to: '/#projects', key: 'nav.projects' },
+  { to: '/#skills', key: 'nav.skills' },
+  { to: '/#experience', key: 'nav.experience' },
+  { to: '/#contact', key: 'nav.contact' },
 ] as const
 
 export function Navbar() {
   const { t } = useTranslation()
+  const { data } = usePortfolio()
   const [menuOpen, setMenuOpen] = useState(false)
 
+  const brandName = data.profile?.fullName?.trim() || t('common.brandFallback')
+  const initials = getInitials(data.profile?.fullName, 'PF')
+
   const closeMenu = () => setMenuOpen(false)
+
+  useEffect(() => {
+    if (!menuOpen) {
+      return
+    }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false)
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [menuOpen])
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-petrol-700/95 text-white backdrop-blur-md transition-colors dark:border-border-dark dark:bg-canvas-dark/95">
@@ -28,20 +47,20 @@ export function Navbar() {
           className="group inline-flex items-center gap-2.5 text-sm font-semibold tracking-tight text-white"
         >
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white font-mono text-xs font-bold text-petrol-700 transition-colors group-hover:bg-emerald-accent group-hover:text-white dark:bg-petrol-600 dark:text-white">
-            AJ
+            {initials}
           </span>
-          <span className="hidden sm:inline">Armel Joël Songho</span>
+          <span className="hidden sm:inline">{brandName}</span>
         </Link>
 
         <nav aria-label={t('nav.primaryLabel')} className="hidden items-center gap-1 md:flex">
           {NAV_LINKS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
+            <Link
+              key={item.to}
+              to={item.to}
               className="rounded-full px-3.5 py-1.5 text-sm font-medium text-petrol-100 transition-colors hover:bg-white/10 hover:text-white dark:text-muted-dark dark:hover:bg-subtle-dark dark:hover:text-white"
             >
               {t(item.key)}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -58,13 +77,13 @@ export function Navbar() {
             <LockIcon className="h-4 w-4" />
           </Link>
 
-          <a
-            href="/#contact"
+          <Link
+            to="/#contact"
             className="hidden h-9 items-center gap-1.5 rounded-full bg-white px-4 text-xs font-semibold text-petrol-700 transition-colors hover:bg-petrol-50 dark:bg-petrol-600 dark:text-white dark:hover:bg-petrol-500 lg:inline-flex"
           >
             <span>{t('nav.hireMe')}</span>
             <ArrowRightIcon className="h-3.5 w-3.5" />
-          </a>
+          </Link>
 
           <button
             type="button"
@@ -86,14 +105,14 @@ export function Navbar() {
         >
           <nav aria-label={t('nav.primaryLabel')} className="flex flex-col gap-1">
             {NAV_LINKS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
+              <Link
+                key={item.to}
+                to={item.to}
                 onClick={closeMenu}
                 className="rounded-lg px-3 py-2 text-sm font-medium text-petrol-100 transition-colors hover:bg-white/10 hover:text-white dark:text-ink-dark dark:hover:bg-subtle-dark"
               >
                 {t(item.key)}
-              </a>
+              </Link>
             ))}
             <Link
               to="/admin/login"

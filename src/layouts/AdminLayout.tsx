@@ -16,7 +16,7 @@ export function AdminLayout() {
               <ShieldIcon className="h-4 w-4" />
             </span>
             <div className="leading-tight">
-              <p className="text-sm font-semibold text-white">Armel Joël Songho</p>
+              <p className="text-sm font-semibold text-white">{t('common.brandFallback')}</p>
               <p className="text-xs text-petrol-100 dark:text-muted-dark">{t('admin.badge')}</p>
             </div>
           </div>

@@ -1,9 +1,23 @@
 {
+  "meta": {
+    "title": "Portfolio",
+    "description": "Portfolio professionnel bilingue administré depuis le back-office."
+  },
+  "common": {
+    "brandFallback": "Portfolio",
+    "loading": "Chargement des données du portfolio...",
+    "errorTitle": "Impossible de charger les données",
+    "errorDescription": "Vérifiez que l'API back-end est démarrée ou réessayez dans un instant.",
+    "retry": "Réessayer",
+    "present": "Aujourd'hui",
+    "configureInAdmin": "Configurer depuis l'administration",
+    "close": "Fermer"
+  },
   "nav": {
-    "projects": "Projets",
-    "skills": "Compétences",
     "about": "À propos",
+    "projects": "Projets",
     "experience": "Parcours",
+    "skills": "Compétences",
     "contact": "Contact",
     "admin": "Admin",
     "hireMe": "Me contacter",
@@ -22,204 +36,121 @@
     "switchToFr": "Passer l'interface en français",
     "switchToEn": "Passer l'interface en anglais"
   },
+  "availability": {
+    "OPEN_TO_OPPORTUNITIES": "Ouvert aux opportunités",
+    "AVAILABLE": "Disponible",
+    "BUSY": "En mission",
+    "UNAVAILABLE": "Indisponible"
+  },
   "hero": {
-    "badge": "Disponible · Dschang, Cameroun",
-    "greeting": "Armel Joël Songho — Développeur Full-Stack & Analyste",
-    "titleStart": "Concevoir des",
-    "titleHighlight": "Systèmes Full-Stack",
-    "titleEnd": "& IA Fiables.",
-    "summary": "Analyste Développeur chez Uni2Grow Cameroun et étudiant en Master 1 Informatique (IA). Je développe des applications métier Java / Spring Boot & React / TypeScript : paiements mobiles (Notch Pay, Campay), reporting JasperReports, systèmes Open Hospital et tests E2E automatisés.",
-    "ctaProjects": "Voir mes projets",
+    "emptyTitle": "Profil en cours de configuration",
+    "emptySubtitle": "Renseignez votre nom, titre, biographie et CV depuis l'espace d'administration pour publier votre profil.",
+    "ctaProjects": "Voir les projets",
     "ctaContact": "Me contacter",
-    "credibility": "Uni2Grow Cameroun · Open Hospital · Master 1 Informatique (IA)",
-    "cardHeader": "architecture.overview",
-    "cardRole": "Full-Stack & AI Software Engineer (en évolution)",
-    "cardStatus": "En production",
-    "cardFocusLabel": "Réalisations actives",
-    "cardStackLabel": "Stack principale"
+    "downloadCv": "Télécharger le CV (PDF)",
+    "cardHeader": "portfolio.overview",
+    "cardStatusActive": "En ligne",
+    "cardStatusEmpty": "À configurer",
+    "cardFeaturedLabel": "Projets mis en avant",
+    "cardFeaturedEmpty": "Aucun projet mis en avant pour le moment.",
+    "cardStackLabel": "Compétences clés",
+    "cardStackEmpty": "Ajoutez vos compétences depuis l'administration."
   },
   "metrics": {
-    "projectsValue": "9",
-    "projectsLabel": "Projets documentés",
-    "productionValue": "3",
-    "productionLabel": "Systèmes en ligne / production",
-    "domainsValue": "6",
-    "domainsLabel": "Domaines d'expertise",
-    "languagesValue": "FR / EN",
-    "languagesLabel": "Plateforme bilingue"
+    "projectsLabel": "Projets publiés",
+    "featuredLabel": "Projets vedettes",
+    "experiencesLabel": "Expériences",
+    "skillsLabel": "Compétences"
+  },
+  "about": {
+    "eyebrow": "À propos",
+    "title": "Présentation",
+    "empty": "Aucune biographie renseignée pour le moment."
   },
   "projects": {
-    "eyebrow": "Réalisations vedettes",
-    "title": "Projets Sélectionnés",
-    "viewAll": "Voir sur GitHub",
-    "otherTitle": "Autres projets & études",
-    "viewDetails": "Aperçu technique",
-    "status": {
-      "inProduction": "En production",
-      "openSource": "Open Source",
-      "online": "En ligne · oct. 2026",
-      "completed": "Réalisé",
-      "inAnalysis": "Phase d'analyse",
-      "concept": "Concept"
+    "eyebrow": "Réalisations",
+    "title": "Projets",
+    "featuredTitle": "Projets vedettes",
+    "otherTitle": "Autres projets",
+    "allCategories": "Tous",
+    "searchPlaceholder": "Rechercher par titre ou technologie...",
+    "searchLabel": "Rechercher un projet",
+    "viewDetails": "Voir les détails",
+    "roleLabel": "Rôle",
+    "stackLabel": "Technologies",
+    "sourceCode": "Code source",
+    "liveDemo": "Démo en ligne",
+    "empty": "Aucun projet publié pour le moment. Ajoutez vos projets depuis l'espace d'administration.",
+    "noMatch": "Aucun projet ne correspond à votre recherche.",
+    "resetFilters": "Réinitialiser les filtres",
+    "categories": {
+      "PROFESSIONAL": "Professionnel",
+      "OPEN_SOURCE_HEALTH": "Open Source & Santé",
+      "DATA_AI": "Data & IA",
+      "CONCEPTS_ANALYSIS": "Concepts & Analyse",
+      "ACADEMIC": "Académique"
     },
-    "items": {
-      "u2gesco": {
-        "category": "Professionnel · Uni2Grow",
-        "title": "U2gesco",
-        "summary": "Plateforme de gestion scolaire : paiement mobile Orange/MTN via Notch Pay & Campay (validé en réel), chatbot IA Groq multi-profils, pilotage Jira et délégation de la répartition des tâches."
-      },
-      "openHospitalWeb": {
-        "category": "Open Source & Santé",
-        "title": "Open Hospital Web",
-        "summary": "Modernisation web avec API passerelle : modules pharmacie et comptabilité, portage du reporting JasperReports et tests E2E automatisés Cypress / TypeScript."
-      },
-      "uni2growFamily": {
-        "category": "Professionnel · Uni2Grow",
-        "title": "Uni2Grow Family",
-        "summary": "Plateforme communautaire et alumni (anc. Uni2Grow Hub). Conception du microservice de reporting Spring Boot, JasperReports, données JSON et Docker."
-      },
-      "openHospitalDesktop": {
-        "title": "Open Hospital Desktop & Foumban",
-        "summary": "Suivi de patients (filtres, permissions SQL), corrections JPA et déploiement terrain v1.15 au Centre Médicalisé KUEKA (21–22 juillet 2026)."
-      },
-      "dschangConnect": {
-        "title": "Dschang Connect",
-        "summary": "Plateforme urbaine et citoyenne en 5 blocs (Informer, Orienter, Agir, Gérer, Campus) en phase d'analyse fonctionnelle et d'architecture."
-      },
-      "churnPrediction": {
-        "title": "Churn Prediction",
-        "summary": "Modélisation ML de désabonnement (~243k train / ~104k test) avec Python, Pandas, Scikit-learn, XGBoost, LightGBM et ROC AUC."
-      },
-      "ekotrust": {
-        "title": "EkoTrust",
-        "summary": "Prototype trilingue de « passeports économiques » vérifiables pour les entrepreneurs de l'économie informelle."
-      },
-      "dschangSignal": {
-        "title": "Dschang Signal",
-        "summary": "Application web de signalement citoyen développée avec Spring Boot, React et authentification sécurisée JWT."
-      },
-      "paystock": {
-        "title": "PayStock",
-        "summary": "Gestion de stock quincaillerie en architecture microservices : Spring Boot, Eureka, API Gateway et JWT."
-      }
+    "status": {
+      "IN_PRODUCTION": "En production",
+      "ONLINE": "En ligne",
+      "IN_PROGRESS": "En cours",
+      "IN_ANALYSIS": "En analyse",
+      "OPEN_SOURCE": "Open Source",
+      "COMPLETED": "Réalisé",
+      "CONCEPT": "Concept"
     }
   },
-  "services": {
+  "skills": {
     "eyebrow": "Compétences",
-    "title": "Domaines d'Expertise",
-    "viewAll": "Parcours complet",
-    "items": {
-      "backend": {
-        "title": "Back-End & Architectures",
-        "description": "Conception d'API REST sécurisées (JWT), microservices, migrations Flyway, persistance PostgreSQL / MySQL et moteurs de reporting JasperReports."
-      },
-      "frontend": {
-        "title": "Front-End & Qualité E2E",
-        "description": "Interfaces réactives React 19 & TypeScript, design sobre Tailwind CSS, internationalisation i18next, tests E2E Cypress et recette fonctionnelle."
-      },
-      "ai": {
-        "title": "Paiements, Data & IA",
-        "description": "Intégrations Notch Pay, Campay et Groq API, pipelines Machine Learning (Python, Scikit-learn, XGBoost, LightGBM) et tableaux de bord Power BI."
-      }
-    }
-  },
-  "process": {
-    "eyebrow": "Méthodologie",
-    "title": "Mon Approche d'Ingénierie",
-    "steps": {
-      "analysis": {
-        "title": "Analyse",
-        "description": "Recueil métier, périmètre fonctionnel et priorisation Jira."
-      },
-      "architecture": {
-        "title": "Architecture",
-        "description": "Modèle SQL versionné, contrats API et sécurité JWT."
-      },
-      "development": {
-        "title": "Développement",
-        "description": "Code maintenable Java / Spring Boot & React / TypeScript."
-      },
-      "quality": {
-        "title": "Qualité & Tests",
-        "description": "Tests unitaires JUnit 5, E2E Cypress et recette rigoureuse."
-      },
-      "deployment": {
-        "title": "Déploiement",
-        "description": "Conteneurs Docker, migrations SQL et suivi terrain."
-      }
+    "title": "Domaines techniques",
+    "empty": "Aucune compétence publiée pour le moment. Ajoutez vos compétences depuis l'administration.",
+    "categories": {
+      "BACKEND": "Back-end",
+      "FRONTEND": "Front-end",
+      "DATABASE": "Bases de données",
+      "INTEGRATIONS_AI": "Intégrations & IA",
+      "TESTING_QUALITY": "Tests & Qualité",
+      "TOOLS": "Outils & DevOps"
     }
   },
   "background": {
-    "eyebrow": "Parcours & À propos",
-    "title": "Expériences & Formation",
-    "experienceTitle": "Expériences Professionnelles & Terrain",
+    "eyebrow": "Parcours",
+    "title": "Expériences & Formations",
+    "experienceTitle": "Expériences professionnelles",
     "educationTitle": "Formations & Certifications",
-    "experiences": {
-      "uni2growCdd": {
-        "role": "Analyste Développeur Full-Stack (CDD)",
-        "org": "Uni2Grow Cameroun",
-        "period": "Oct. 2025 — Aujourd'hui",
-        "detail": "U2gesco (Notch Pay, Campay, chatbot IA Groq, pilotage Jira & répartition des tâches) et microservice reporting Uni2Grow Family."
-      },
-      "kueka": {
-        "role": "Mission Terrain — Déploiement Open Hospital v1.15",
-        "org": "Centre Médicalisé KUEKA · Foumban",
-        "period": "21–22 juillet 2026",
-        "detail": "Déploiement sur site, migration SQL, paramétrage des permissions et rédaction du rapport officiel de mission."
-      },
-      "openHospital": {
-        "role": "Contributeur Open Source (Web & Desktop)",
-        "org": "Open Hospital",
-        "period": "2026 — Aujourd'hui",
-        "detail": "Suivi de patients, corrections JPA, modules pharmacie/comptabilité, reporting JasperReports et tests E2E Cypress."
-      },
-      "uni2growIntern": {
-        "role": "Stagiaire Développeur Full-Stack (Pré-embauche)",
-        "org": "Uni2Grow Cameroun",
-        "period": "Avr. — Sept. 2025",
-        "detail": "Développement Java / Spring Boot, React / TypeScript, PostgreSQL et validation qualité ayant conduit au CDD."
-      }
-    },
-    "educations": {
-      "master": {
-        "degree": "Master 1 Informatique — Parcours IA",
-        "school": "Université de Dschang",
-        "period": "2025 — En cours",
-        "detail": "Intelligence Artificielle, Machine Learning, ingénierie des données et conception logicielle."
-      },
-      "licence": {
-        "degree": "Licence en Informatique",
-        "school": "Université de Dschang",
-        "period": "2022 — 2025",
-        "detail": "Génie logiciel, algorithmique, bases de données relationnelles, réseaux et architectures web."
-      },
-      "certs": {
-        "degree": "Certifications IBM Data Science & Power BI",
-        "school": "IBM · Business Intelligence",
-        "period": "2025",
-        "detail": "Analyse de données Python / Pandas, modélisation prédictive Scikit-learn et restitution Power BI."
-      }
+    "emptyExperiences": "Aucune expérience publiée pour le moment.",
+    "emptyEducations": "Aucune formation publiée pour le moment.",
+    "experienceTypes": {
+      "FULL_TIME": "CDI",
+      "CONTRACT": "CDD / Contrat",
+      "INTERNSHIP": "Stage",
+      "FIELD_MISSION": "Mission terrain",
+      "FREELANCE": "Freelance"
     }
   },
-  "cta": {
-    "title": "Construisons quelque chose de solide.",
-    "subtitle": "Un projet logiciel, une opportunité Full-Stack / IA ou une collaboration technique ? Échangeons directement.",
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Discutons de votre projet",
+    "subtitle": "Une opportunité, un projet ou une collaboration ? Envoyez un message directement via le formulaire.",
+    "nameLabel": "Nom complet",
+    "namePlaceholder": "Votre nom",
+    "emailLabel": "Adresse email",
+    "emailPlaceholder": "vous@exemple.com",
+    "subjectLabel": "Objet",
+    "subjectPlaceholder": "Objet de votre message",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Décrivez votre besoin ou votre proposition...",
+    "submit": "Envoyer le message",
+    "sending": "Envoi en cours...",
+    "success": "Votre message a bien été envoyé. Merci !",
+    "error": "Impossible d'envoyer le message pour le moment. Réessayez plus tard.",
     "emailButton": "Envoyer un email",
-    "copyButton": "Copier l'adresse",
+    "copyButton": "Copier l'email",
     "copied": "Copié !"
   },
   "footer": {
-    "tagline": "Développeur Full-Stack & Analyste — Java / Spring Boot, React / TypeScript, IA appliquée.",
     "navigationTitle": "Navigation",
-    "expertiseTitle": "Expertises",
-    "expertiseItems": {
-      "fullstack": "Full-Stack Java / React",
-      "payments": "Paiement Mobile & Reporting",
-      "ai": "IA Appliquée & ML",
-      "health": "Open Hospital & QA E2E"
-    },
     "contactTitle": "Contact",
-    "location": "Dschang, Cameroun",
     "copyEmail": "Copier l'email",
     "emailCopied": "Email copié",
     "adminAccess": "Administration",
@@ -228,9 +159,9 @@
   "admin": {
     "badge": "Back-office sécurisé",
     "loginTitle": "Connexion Administrateur",
-    "loginSubtitle": "Accédez à la gestion des projets, expériences, formations, compétences et messages.",
+    "loginSubtitle": "Accédez à la gestion du profil, des projets, expériences, formations, compétences et messages.",
     "emailLabel": "Adresse email",
-    "emailPlaceholder": "songhojoel3@gmail.com",
+    "emailPlaceholder": "admin@exemple.com",
     "passwordLabel": "Mot de passe",
     "passwordPlaceholder": "••••••••",
     "submit": "Se connecter",

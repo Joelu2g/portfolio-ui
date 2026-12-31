@@ -1,6 +1,8 @@
 import axios from 'axios'
+import { isAdminRequestUrl } from '../utils/portfolio'
 
 export const AUTH_TOKEN_STORAGE_KEY = 'portfolio-admin-token'
+export const AUTH_EXPIRED_EVENT = 'portfolio:auth-expired'
 
 const apiBaseUrl =
   (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim() || 'http://localhost:8080/api'
@@ -11,6 +13,11 @@ export function getAuthToken(): string | null {
   } catch {
     return null
   }
+}
+
+export function hasAuthToken(): boolean {
+  const token = getAuthToken()
+  return Boolean(token && token.trim().length > 0)
 }
 
 export function setAuthToken(token: string): void {
@@ -39,9 +46,11 @@ export const api = axios.create({
 })
 
 api.interceptors.request.use((config) => {
-  const token = getAuthToken()
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`
+  if (isAdminRequestUrl(config.url)) {
+    const token = getAuthToken()
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`
+    }
   }
   return config
 })
@@ -49,10 +58,14 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   (error: unknown) => {
-    if (axios.isAxiosError(error) && error.response?.status === 401) {
-      const requestUrl = error.config?.url ?? ''
-      if (requestUrl.includes('/admin')) {
-        clearAuthToken()
+    if (
+      axios.isAxiosError(error) &&
+      error.response?.status === 401 &&
+      isAdminRequestUrl(error.config?.url)
+    ) {
+      clearAuthToken()
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new Event(AUTH_EXPIRED_EVENT))
       }
     }
     return Promise.reject(error)

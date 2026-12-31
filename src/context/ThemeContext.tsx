@@ -15,6 +15,14 @@ function getStoredTheme(): Theme | null {
   return null
 }
 
+function persistTheme(theme: Theme): void {
+  try {
+    window.localStorage.setItem(THEME_STORAGE_KEY, theme)
+  } catch {
+    // Ignore storage write failures
+  }
+}
+
 function getSystemTheme(): Theme {
   if (typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
     return 'dark'
@@ -55,24 +63,14 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
 
   const setTheme = useCallback((nextTheme: Theme) => {
     setThemeState(nextTheme)
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme)
-    } catch {
-      // Ignore storage write failures
-    }
+    persistTheme(nextTheme)
   }, [])
 
   const toggleTheme = useCallback(() => {
-    setThemeState((current) => {
-      const next: Theme = current === 'dark' ? 'light' : 'dark'
-      try {
-        window.localStorage.setItem(THEME_STORAGE_KEY, next)
-      } catch {
-        // Ignore storage write failures
-      }
-      return next
-    })
-  }, [])
+    const next: Theme = theme === 'dark' ? 'light' : 'dark'
+    setThemeState(next)
+    persistTheme(next)
+  }, [theme])
 
   const value = useMemo<ThemeContextValue>(
     () => ({

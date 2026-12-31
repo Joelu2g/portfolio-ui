@@ -2,6 +2,12 @@ export type Language = 'fr' | 'en'
 
 export type Role = 'ADMIN'
 
+export type AvailabilityStatus =
+  | 'OPEN_TO_OPPORTUNITIES'
+  | 'AVAILABLE'
+  | 'BUSY'
+  | 'UNAVAILABLE'
+
 export type ProjectCategory =
   | 'PROFESSIONAL'
   | 'OPEN_SOURCE_HEALTH'
@@ -56,11 +62,24 @@ export interface Profile {
   bioFr: string | null
   bioEn: string | null
   location: string | null
-  availabilityStatus: string | null
+  availabilityStatus: AvailabilityStatus | string | null
   cvUrlFr: string | null
   cvUrlEn: string | null
   emailPublic: string
   updatedAt: string
+}
+
+export interface ProfileUpdateRequest {
+  fullName: string
+  titleFr: string
+  titleEn: string
+  bioFr?: string | null
+  bioEn?: string | null
+  location?: string | null
+  availabilityStatus?: AvailabilityStatus | string | null
+  cvUrlFr?: string | null
+  cvUrlEn?: string | null
+  emailPublic: string
 }
 
 export interface SocialLink {
@@ -72,8 +91,23 @@ export interface SocialLink {
   displayOrder: number
 }
 
+export interface SocialLinkRequest {
+  platform: string
+  url: string
+  icon?: string | null
+  visible: boolean
+  displayOrder: number
+}
+
 export interface Skill {
   id: number
+  name: string
+  category: SkillCategory
+  displayOrder: number
+  visible: boolean
+}
+
+export interface SkillRequest {
   name: string
   category: SkillCategory
   displayOrder: number
@@ -105,6 +139,28 @@ export interface Project {
   updatedAt: string
 }
 
+export interface ProjectRequest {
+  slug: string
+  titleFr: string
+  titleEn: string
+  summaryFr: string
+  summaryEn: string
+  descriptionFr?: string | null
+  descriptionEn?: string | null
+  category: ProjectCategory
+  status: ProjectStatus
+  roleFr?: string | null
+  roleEn?: string | null
+  techStack?: string | null
+  githubUrl?: string | null
+  liveUrl?: string | null
+  imageUrl?: string | null
+  featured: boolean
+  published: boolean
+  displayOrder: number
+  skillIds?: number[]
+}
+
 export interface Experience {
   id: number
   organization: string
@@ -122,6 +178,20 @@ export interface Experience {
   updatedAt: string
 }
 
+export interface ExperienceRequest {
+  organization: string
+  roleFr: string
+  roleEn: string
+  startDate: string
+  endDate?: string | null
+  current: boolean
+  descriptionFr?: string | null
+  descriptionEn?: string | null
+  type: ExperienceType
+  visible: boolean
+  displayOrder: number
+}
+
 export interface Education {
   id: number
   institution: string
@@ -135,6 +205,18 @@ export interface Education {
   displayOrder: number
   createdAt: string
   updatedAt: string
+}
+
+export interface EducationRequest {
+  institution: string
+  degreeFr: string
+  degreeEn: string
+  startDate: string
+  endDate?: string | null
+  detailsFr?: string | null
+  detailsEn?: string | null
+  visible: boolean
+  displayOrder: number
 }
 
 export interface ContactMessage {
@@ -183,4 +265,13 @@ export interface DashboardStats {
   cvDownloadsFr: number
   cvDownloadsEn: number
   unreadMessages: number
+}
+
+export interface PublicPortfolioData {
+  profile: Profile | null
+  socialLinks: SocialLink[]
+  projects: Project[]
+  experiences: Experience[]
+  educations: Education[]
+  skills: Skill[]
 }
