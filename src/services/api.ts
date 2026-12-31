@@ -88,6 +88,7 @@ async function refreshAccessToken(): Promise<string | null> {
         { refreshToken },
         {
           timeout: 15000,
+          withCredentials: true,
           headers: {
             'Content-Type': 'application/json',
             Accept: 'application/json',
