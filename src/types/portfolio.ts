@@ -63,6 +63,7 @@ export interface Profile {
   bioEn: string | null
   location: string | null
   availabilityStatus: AvailabilityStatus | string | null
+  heroImageUrl: string | null
   cvUrlFr: string | null
   cvUrlEn: string | null
   emailPublic: string
@@ -77,6 +78,7 @@ export interface ProfileUpdateRequest {
   bioEn?: string | null
   location?: string | null
   availabilityStatus?: AvailabilityStatus | string | null
+  heroImageUrl?: string | null
   cvUrlFr?: string | null
   cvUrlEn?: string | null
   emailPublic: string
@@ -276,6 +278,18 @@ export interface DashboardStats {
   cvDownloadsFr: number
   cvDownloadsEn: number
   unreadMessages: number
+}
+
+export interface PublicProfileResponse extends Profile {
+  socialLinks: SocialLink[]
+}
+
+export interface MediaUploadResponse {
+  url: string
+  publicId: string
+  contentType: string
+  size: number
+  lang?: Language
 }
 
 export interface PublicPortfolioData {

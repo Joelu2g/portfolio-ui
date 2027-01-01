@@ -54,6 +54,7 @@ export function HomePage() {
 
       <HeroSection
         profile={data.profile}
+        socialLinks={data.socialLinks}
         projects={data.projects}
         skills={data.skills}
         experiencesCount={data.experiences.length}

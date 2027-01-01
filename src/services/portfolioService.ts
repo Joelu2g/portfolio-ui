@@ -3,17 +3,16 @@ import type {
   ContactMessageRequest,
   Education,
   Experience,
-  Profile,
   Project,
   PublicPortfolioData,
+  PublicProfileResponse,
   Skill,
-  SocialLink,
 } from '../types/portfolio'
 import api from './api'
 
-async function fetchProfile(): Promise<Profile | null> {
+async function fetchPublicProfile(): Promise<PublicProfileResponse | null> {
   try {
-    const { data } = await api.get<Profile | null>('/public/profile')
+    const { data } = await api.get<PublicProfileResponse | null>('/public/profile')
     return data ?? null
   } catch (error: unknown) {
     if (axios.isAxiosError(error) && error.response?.status === 404) {
@@ -36,17 +35,18 @@ async function fetchCollection<T>(endpoint: string): Promise<T[]> {
 }
 
 export async function fetchPublicPortfolio(): Promise<PublicPortfolioData> {
-  const [profile, socialLinks, projects, experiences, educations, skills] = await Promise.all([
-    fetchProfile(),
-    fetchCollection<SocialLink>('/public/social-links'),
+  const [publicProfile, projects, experiences, educations, skills] = await Promise.all([
+    fetchPublicProfile(),
     fetchCollection<Project>('/public/projects'),
     fetchCollection<Experience>('/public/experiences'),
     fetchCollection<Education>('/public/educations'),
     fetchCollection<Skill>('/public/skills'),
   ])
 
+  const socialLinks = Array.isArray(publicProfile?.socialLinks) ? publicProfile.socialLinks : []
+
   return {
-    profile,
+    profile: publicProfile,
     socialLinks,
     projects,
     experiences,

@@ -2,32 +2,15 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { usePortfolio } from '../context/portfolio-context'
 import { useCopyToClipboard } from '../hooks/useCopyToClipboard'
-import type { SocialLink } from '../types/portfolio'
 import { getInitials, normalizeLanguage, pickLocalized } from '../utils/portfolio'
 import {
   CheckIcon,
   CopyIcon,
-  GithubIcon,
-  GlobeIcon,
-  LinkedinIcon,
   LockIcon,
   MailIcon,
   MapPinIcon,
 } from './Icons'
-
-function renderSocialIcon(link: SocialLink) {
-  const key = (link.icon ?? link.platform).trim().toLowerCase()
-  if (key.includes('github')) {
-    return <GithubIcon className="h-4 w-4" />
-  }
-  if (key.includes('linkedin')) {
-    return <LinkedinIcon className="h-4 w-4" />
-  }
-  if (key.includes('mail') || link.url.startsWith('mailto:')) {
-    return <MailIcon className="h-4 w-4" />
-  }
-  return <GlobeIcon className="h-4 w-4" />
-}
+import { SocialLinkIcon } from './SocialLinkIcon'
 
 export function Footer() {
   const { t, i18n } = useTranslation()
@@ -77,7 +60,7 @@ export function Footer() {
                       title={link.platform}
                       className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border-light bg-canvas-light text-ink-light transition-colors hover:border-petrol-600 hover:text-petrol-600 dark:border-border-dark dark:bg-subtle-dark dark:text-ink-dark dark:hover:border-emerald-accent dark:hover:text-emerald-accent"
                     >
-                      {renderSocialIcon(link)}
+                      <SocialLinkIcon link={link} />
                     </a>
                   )
                 })}
