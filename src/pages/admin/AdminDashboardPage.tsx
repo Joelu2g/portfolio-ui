@@ -1,10 +1,30 @@
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-import { logoutAdmin } from '../../services/authService'
+import { fetchCurrentAdmin, logoutAdmin } from '../../services/authService'
+import type { UserAdmin } from '../../types/portfolio'
 
 export function AdminDashboardPage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
+  const [admin, setAdmin] = useState<UserAdmin | null>(null)
+
+  useEffect(() => {
+    let active = true
+    void fetchCurrentAdmin()
+      .then((current) => {
+        if (active) {
+          setAdmin(current)
+        }
+      })
+      .catch(() => {
+        // 401 is handled automatically by the Axios interceptor + ProtectedRoute
+      })
+
+    return () => {
+      active = false
+    }
+  }, [])
 
   const handleLogout = async () => {
     await logoutAdmin()
@@ -23,6 +43,11 @@ export function AdminDashboardPage() {
         <p className="mt-2 text-sm text-muted-light dark:text-muted-dark">
           {t('admin.dashboardSubtitle')}
         </p>
+        {admin && (
+          <p className="mt-3 font-mono text-xs text-petrol-600 dark:text-emerald-accent">
+            {admin.email} · {admin.role}
+          </p>
+        )}
         <div className="mt-6">
           <button
             type="button"

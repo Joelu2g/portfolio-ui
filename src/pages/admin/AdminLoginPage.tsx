@@ -2,8 +2,9 @@ import axios from 'axios'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { ArrowLeftIcon, EyeIcon, EyeOffIcon, LockIcon } from '../../components/Icons'
+import { hasAuthToken } from '../../services/api'
 import { loginAdmin } from '../../services/authService'
 
 export function AdminLoginPage() {
@@ -14,6 +15,10 @@ export function AdminLoginPage() {
   const [showPassword, setShowPassword] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
+
+  if (hasAuthToken()) {
+    return <Navigate to="/admin/dashboard" replace />
+  }
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
