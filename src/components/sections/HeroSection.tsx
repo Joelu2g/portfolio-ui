@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import type { Language, Profile, Project, Skill } from '../../types/portfolio'
+import type { Language, Profile, Project, Skill, SocialLink } from '../../types/portfolio'
 import { pickLocalized } from '../../utils/portfolio'
 import {
   ArrowRightIcon,
@@ -9,11 +9,14 @@ import {
   FolderCodeIcon,
   LayersIcon,
   MailIcon,
+  MapPinIcon,
   ServerIcon,
 } from '../Icons'
+import { SocialLinkIcon } from '../SocialLinkIcon'
 
 interface HeroSectionProps {
   profile: Profile | null
+  socialLinks: readonly SocialLink[]
   projects: readonly Project[]
   skills: readonly Skill[]
   experiencesCount: number
@@ -22,6 +25,7 @@ interface HeroSectionProps {
 
 export function HeroSection({
   profile,
+  socialLinks,
   projects,
   skills,
   experiencesCount,
@@ -31,36 +35,71 @@ export function HeroSection({
 
   const featuredProjects = projects.filter((project) => project.featured).slice(0, 3)
   const visibleSkills = skills.filter((skill) => skill.visible).slice(0, 9)
+  const visibleLinks = socialLinks
+    .filter((link) => link.visible)
+    .sort((a, b) => a.displayOrder - b.displayOrder)
 
   const title = profile ? pickLocalized(profile.titleFr, profile.titleEn, lang) : ''
   const bio = profile ? pickLocalized(profile.bioFr, profile.bioEn, lang) : ''
-  const cvUrl = profile ? (lang === 'en' ? (profile.cvUrlEn ?? profile.cvUrlFr) : (profile.cvUrlFr ?? profile.cvUrlEn)) : null
+  const heroImageUrl = profile?.heroImageUrl?.trim() || null
+  const cvUrl = profile
+    ? lang === 'en'
+      ? (profile.cvUrlEn ?? profile.cvUrlFr)
+      : (profile.cvUrlFr ?? profile.cvUrlEn)
+    : null
 
   const availabilityLabel = profile?.availabilityStatus
     ? t(`availability.${profile.availabilityStatus}`, {
         defaultValue: profile.availabilityStatus,
       })
     : null
-
-  const badgeParts = [availabilityLabel, profile?.location].filter(
-    (part): part is string => Boolean(part && part.trim().length > 0),
-  )
+  const location = profile?.location?.trim() || null
 
   return (
-    <section className="bg-petrol-700 text-white transition-colors dark:bg-canvas-dark">
-      <div className="mx-auto max-w-6xl px-4 pt-12 pb-16 sm:px-6 lg:px-8 lg:pt-16 lg:pb-20">
+    <section className="relative overflow-hidden bg-petrol-600 text-white transition-colors dark:bg-canvas-dark">
+      {heroImageUrl ? (
+        <>
+          <img
+            src={heroImageUrl}
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-35 sm:object-right dark:opacity-25"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-petrol-600 via-petrol-600/90 to-petrol-800/70 dark:from-canvas-dark dark:via-canvas-dark/92 dark:to-petrol-900/75"
+          />
+        </>
+      ) : (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-petrol-600 via-petrol-700 to-petrol-800 dark:from-canvas-dark dark:via-petrol-900/70 dark:to-surface-dark"
+        />
+      )}
+
+      <div className="relative mx-auto max-w-6xl px-4 pt-12 pb-16 sm:px-6 lg:px-8 lg:pt-16 lg:pb-20">
         <div className="grid items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            {badgeParts.length > 0 && (
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-petrol-50 dark:border-border-dark dark:bg-surface-dark dark:text-emerald-accent">
-                <span className="h-2 w-2 rounded-full bg-emerald-accent" />
-                <span>{badgeParts.join(' · ')}</span>
+            {(availabilityLabel || location) && (
+              <div className="flex flex-wrap items-center gap-2">
+                {availabilityLabel && (
+                  <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-petrol-50 backdrop-blur-xs dark:border-border-dark dark:bg-surface-dark/90 dark:text-emerald-accent">
+                    <span className="h-2 w-2 rounded-full bg-emerald-accent" />
+                    <span>{availabilityLabel}</span>
+                  </span>
+                )}
+                {location && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-petrol-800/50 px-3 py-1.5 text-xs font-medium text-petrol-100 backdrop-blur-xs dark:border-border-dark dark:bg-surface-dark/80 dark:text-muted-dark">
+                    <MapPinIcon className="h-3.5 w-3.5 text-emerald-accent" />
+                    <span>{location}</span>
+                  </span>
+                )}
               </div>
             )}
 
             {profile ? (
               <>
-                <h1 className="mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
+                <h1 className="mt-5 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
                   {profile.fullName}
                 </h1>
                 {title && (
@@ -69,14 +108,14 @@ export function HeroSection({
                   </p>
                 )}
                 {bio && (
-                  <p className="mt-5 max-w-xl text-base leading-relaxed text-petrol-100 dark:text-muted-dark">
+                  <p className="mt-5 max-w-xl text-base leading-relaxed text-petrol-50/90 dark:text-muted-dark">
                     {bio}
                   </p>
                 )}
               </>
             ) : (
               <>
-                <h1 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                <h1 className="mt-5 text-3xl font-bold tracking-tight text-white sm:text-4xl">
                   {t('hero.emptyTitle')}
                 </h1>
                 <p className="mt-4 max-w-xl text-base leading-relaxed text-petrol-100 dark:text-muted-dark">
@@ -96,25 +135,26 @@ export function HeroSection({
                     <ArrowRightIcon className="h-4 w-4" />
                   </Link>
 
-                  <Link
-                    to="/#contact"
-                    className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-emerald-accent hover:bg-white/10 dark:border-border-dark dark:bg-surface-dark dark:hover:border-emerald-accent"
-                  >
-                    <MailIcon className="h-4 w-4" />
-                    <span>{t('hero.ctaContact')}</span>
-                  </Link>
-
                   {cvUrl && (
                     <a
                       href={cvUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-emerald-accent/50 bg-emerald-accent/15 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-emerald-accent/25"
+                      download
+                      className="inline-flex items-center gap-2 rounded-full border border-emerald-accent/60 bg-emerald-accent/15 px-5 py-3 text-sm font-semibold text-white backdrop-blur-xs transition-colors hover:bg-emerald-accent/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-accent"
                     >
                       <DownloadIcon className="h-4 w-4 text-emerald-accent" />
                       <span>{t('hero.downloadCv')}</span>
                     </a>
                   )}
+
+                  <Link
+                    to="/#contact"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-5 py-3 text-sm font-semibold text-white backdrop-blur-xs transition-colors hover:border-emerald-accent hover:bg-white/10 dark:border-border-dark dark:bg-surface-dark/80 dark:hover:border-emerald-accent"
+                  >
+                    <MailIcon className="h-4 w-4" />
+                    <span>{t('hero.ctaContact')}</span>
+                  </Link>
                 </>
               ) : (
                 <Link
@@ -126,10 +166,31 @@ export function HeroSection({
                 </Link>
               )}
             </div>
+
+            {visibleLinks.length > 0 && (
+              <div className="mt-7 flex flex-wrap items-center gap-2.5">
+                {visibleLinks.map((link) => {
+                  const isMailto = link.url.startsWith('mailto:')
+                  return (
+                    <a
+                      key={link.id}
+                      href={link.url}
+                      target={isMailto ? undefined : '_blank'}
+                      rel={isMailto ? undefined : 'noreferrer'}
+                      aria-label={link.platform}
+                      title={link.platform}
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-petrol-800/60 text-petrol-50 backdrop-blur-xs transition-colors hover:border-emerald-accent hover:bg-petrol-700 hover:text-emerald-accent dark:border-border-dark dark:bg-surface-dark/90 dark:text-ink-dark dark:hover:border-emerald-accent dark:hover:text-emerald-accent"
+                    >
+                      <SocialLinkIcon link={link} />
+                    </a>
+                  )
+                })}
+              </div>
+            )}
           </div>
 
           <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-white/15 bg-petrol-800/80 p-5 shadow-lg backdrop-blur-xs dark:border-border-dark dark:bg-surface-dark sm:p-6">
+            <div className="rounded-2xl border border-white/15 bg-petrol-800/75 p-5 shadow-lg backdrop-blur-md dark:border-border-dark dark:bg-surface-dark/90 sm:p-6">
               <div className="flex items-center justify-between border-b border-white/10 pb-3.5 dark:border-border-dark">
                 <div className="flex items-center gap-2">
                   <span className="h-2.5 w-2.5 rounded-full bg-emerald-accent" />
@@ -196,7 +257,7 @@ export function HeroSection({
           </div>
         </div>
 
-        <div className="mt-12 grid grid-cols-2 gap-4 rounded-2xl border border-white/15 bg-petrol-800/80 p-5 dark:border-border-dark dark:bg-surface-dark lg:grid-cols-4 lg:gap-6 lg:p-6">
+        <div className="mt-12 grid grid-cols-2 gap-4 rounded-2xl border border-white/15 bg-petrol-800/75 p-5 backdrop-blur-md dark:border-border-dark dark:bg-surface-dark/90 lg:grid-cols-4 lg:gap-6 lg:p-6">
           <div className="flex items-center gap-3.5">
             <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-emerald-accent dark:bg-subtle-dark">
               <FolderCodeIcon className="h-5 w-5" />
