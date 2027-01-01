@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { ThemeProvider } from '../../context/ThemeContext'
 import { THEME_STORAGE_KEY } from '../../context/theme-context'
 import i18n from '../../i18n'
+import fr from '../../i18n/locales/fr.json'
 import { ThemeToggle } from '../ThemeToggle'
 
 describe('ThemeToggle', () => {
@@ -21,7 +22,7 @@ describe('ThemeToggle', () => {
       </ThemeProvider>,
     )
 
-    const button = screen.getByRole('button', { name: 'Activer le thème sombre' })
+    const button = screen.getByRole('button', { name: fr.theme.switchToDark })
     expect(button).toHaveAttribute('aria-pressed', 'false')
     expect(document.documentElement).not.toHaveClass('dark')
     expect(document.documentElement).toHaveAttribute('data-theme', 'light')
@@ -29,7 +30,7 @@ describe('ThemeToggle', () => {
     await user.click(button)
 
     expect(button).toHaveAttribute('aria-pressed', 'true')
-    expect(button).toHaveAttribute('aria-label', 'Activer le thème clair')
+    expect(button).toHaveAttribute('aria-label', fr.theme.switchToLight)
     expect(document.documentElement).toHaveClass('dark')
     expect(document.documentElement).toHaveAttribute('data-theme', 'dark')
     expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe('dark')
@@ -37,7 +38,7 @@ describe('ThemeToggle', () => {
     await user.click(button)
 
     expect(button).toHaveAttribute('aria-pressed', 'false')
-    expect(button).toHaveAttribute('aria-label', 'Activer le thème sombre')
+    expect(button).toHaveAttribute('aria-label', fr.theme.switchToDark)
     expect(document.documentElement).not.toHaveClass('dark')
     expect(document.documentElement).toHaveAttribute('data-theme', 'light')
     expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe('light')
@@ -52,7 +53,7 @@ describe('ThemeToggle', () => {
       </ThemeProvider>,
     )
 
-    const button = screen.getByRole('button', { name: 'Activer le thème clair' })
+    const button = screen.getByRole('button', { name: fr.theme.switchToLight })
     expect(button).toHaveAttribute('aria-pressed', 'true')
     expect(document.documentElement).toHaveClass('dark')
     expect(document.documentElement).toHaveAttribute('data-theme', 'dark')
