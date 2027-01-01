@@ -19,12 +19,12 @@ export function App() {
           </Route>
 
           <Route path="/admin" element={<AdminLayout />}>
-            <Route index element={<Navigate to="/admin/login" replace />} />
+            <Route index element={<Navigate to="/admin/dashboard" replace />} />
             <Route path="login" element={<AdminLoginPage />} />
             <Route element={<ProtectedRoute />}>
               <Route path="dashboard" element={<AdminDashboardPage />} />
             </Route>
-            <Route path="*" element={<Navigate to="/admin/login" replace />} />
+            <Route path="*" element={<Navigate to="/admin/dashboard" replace />} />
           </Route>
         </Routes>
       </BrowserRouter>
