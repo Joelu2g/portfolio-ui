@@ -64,8 +64,33 @@
   },
   "about": {
     "eyebrow": "About",
-    "title": "Profile Overview",
-    "empty": "No biography configured yet."
+    "title": "Approach & Background",
+    "empty": "Add your bilingual biography from the admin workspace to present your background.",
+    "approachTitle": "Software Analyst & Developer Approach",
+    "landmarksTitle": "Factual Highlights",
+    "pillars": {
+      "analysis": {
+        "title": "Business Understanding & Design",
+        "description": "Upfront functional analysis, versioned relational modeling, and clear API contracts before implementation."
+      },
+      "quality": {
+        "title": "Testing & Software Quality",
+        "description": "Systematic verification through unit tests, API integration suites, manual QA, and automated end-to-end checks."
+      },
+      "ai": {
+        "title": "Full-Stack & Applied AI Engineering",
+        "description": "Shipping reliable production business applications while advancing toward applied AI software engineering."
+      }
+    },
+    "landmarks": {
+      "currentRole": "Current Role",
+      "education": "Current Education",
+      "location": "Location",
+      "availability": "Availability",
+      "domains": "Technical Domains",
+      "languages": "Working Languages",
+      "languagesValue": "FR / EN"
+    }
   },
   "projects": {
     "eyebrow": "Selected Work",

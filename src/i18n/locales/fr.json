@@ -64,8 +64,33 @@
   },
   "about": {
     "eyebrow": "À propos",
-    "title": "Présentation",
-    "empty": "Aucune biographie renseignée pour le moment."
+    "title": "Approche & Parcours",
+    "empty": "Renseignez votre biographie bilingue depuis l'administration pour présenter votre parcours.",
+    "approachTitle": "Démarche d'Analyste Développeur",
+    "landmarksTitle": "Repères factuels",
+    "pillars": {
+      "analysis": {
+        "title": "Compréhension métier & conception",
+        "description": "Analyse fonctionnelle en amont, modélisation de données versionnée et contrats d'API clairs avant d'écrire le code."
+      },
+      "quality": {
+        "title": "Tests & qualité logicielle",
+        "description": "Validation systématique par tests unitaires, tests d'intégration API, recette manuelle et parcours E2E automatisés."
+      },
+      "ai": {
+        "title": "Ingénierie Full-Stack & IA appliquée",
+        "description": "Développement de systèmes métier robustes orientés production avec une spécialisation progressive vers l'ingénierie logicielle IA."
+      }
+    },
+    "landmarks": {
+      "currentRole": "Poste actuel",
+      "education": "Formation en cours",
+      "location": "Localisation",
+      "availability": "Disponibilité",
+      "domains": "Domaines couverts",
+      "languages": "Langues de travail",
+      "languagesValue": "FR / EN"
+    }
   },
   "projects": {
     "eyebrow": "Réalisations",

@@ -94,6 +94,65 @@ describe('HeroSection', () => {
     expect(cvLink).toHaveAttribute('href', SAMPLE_PROFILE.cvUrlEn)
   })
 
+  it('falls back to the available CV URL when only one language is uploaded and hides button when none exists', async () => {
+    const onlyFrCv: Profile = { ...SAMPLE_PROFILE, cvUrlEn: null }
+    await i18n.changeLanguage('en')
+
+    const { rerender } = render(
+      <MemoryRouter>
+        <HeroSection
+          profile={onlyFrCv}
+          socialLinks={[]}
+          projects={[]}
+          skills={[]}
+          experiencesCount={0}
+          lang="en"
+        />
+      </MemoryRouter>,
+    )
+
+    expect(screen.getByRole('link', { name: en.hero.downloadCv })).toHaveAttribute(
+      'href',
+      SAMPLE_PROFILE.cvUrlFr,
+    )
+
+    const noCv: Profile = { ...SAMPLE_PROFILE, cvUrlFr: null, cvUrlEn: null }
+    rerender(
+      <MemoryRouter>
+        <HeroSection
+          profile={noCv}
+          socialLinks={[]}
+          projects={[]}
+          skills={[]}
+          experiencesCount={0}
+          lang="en"
+        />
+      </MemoryRouter>,
+    )
+
+    expect(screen.queryByRole('link', { name: en.hero.downloadCv })).not.toBeInTheDocument()
+  })
+
+  it('applies responsive mobile-to-desktop grid and wrapping CTA layout classes', () => {
+    const { container } = render(
+      <MemoryRouter>
+        <HeroSection
+          profile={SAMPLE_PROFILE}
+          socialLinks={SAMPLE_SOCIAL_LINKS}
+          projects={[]}
+          skills={SAMPLE_SKILLS}
+          experiencesCount={1}
+          lang="fr"
+        />
+      </MemoryRouter>,
+    )
+
+    const section = container.querySelector('section')
+    expect(section).toHaveClass('bg-petrol-600')
+    expect(container.querySelector('.lg\\:grid-cols-12')).toBeInTheDocument()
+    expect(container.querySelector('.grid-cols-2.lg\\:grid-cols-4')).toBeInTheDocument()
+  })
+
   it('renders a clean setup state when profile is not configured yet', () => {
     render(
       <MemoryRouter>
