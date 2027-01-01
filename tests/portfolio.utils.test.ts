@@ -1,11 +1,11 @@
-import assert from 'node:assert/strict'
-import { describe, it } from 'node:test'
+import { describe, expect, it } from 'vitest'
 import type { Project, Skill } from '../src/types/portfolio.ts'
 import {
   formatDateRange,
   getInitials,
   groupSkillsByCategory,
   isAdminRequestUrl,
+  isAuthenticatedRequestUrl,
   matchesProjectFilters,
   normalizeLanguage,
   parseTechStack,
@@ -14,52 +14,59 @@ import {
 
 describe('portfolio utilities', () => {
   it('normalizes language codes safely', () => {
-    assert.equal(normalizeLanguage('en'), 'en')
-    assert.equal(normalizeLanguage('en-US'), 'en')
-    assert.equal(normalizeLanguage('fr-FR'), 'fr')
-    assert.equal(normalizeLanguage(undefined), 'fr')
+    expect(normalizeLanguage('en')).toBe('en')
+    expect(normalizeLanguage('en-US')).toBe('en')
+    expect(normalizeLanguage('fr-FR')).toBe('fr')
+    expect(normalizeLanguage(undefined)).toBe('fr')
   })
 
   it('picks localized text with fallback to the alternate language', () => {
-    assert.equal(pickLocalized('Bonjour', 'Hello', 'fr'), 'Bonjour')
-    assert.equal(pickLocalized('Bonjour', 'Hello', 'en'), 'Hello')
-    assert.equal(pickLocalized('Uniquement FR', null, 'en'), 'Uniquement FR')
-    assert.equal(pickLocalized(null, 'Only EN', 'fr'), 'Only EN')
-    assert.equal(pickLocalized(null, undefined, 'fr'), '')
+    expect(pickLocalized('Bonjour', 'Hello', 'fr')).toBe('Bonjour')
+    expect(pickLocalized('Bonjour', 'Hello', 'en')).toBe('Hello')
+    expect(pickLocalized('Uniquement FR', null, 'en')).toBe('Uniquement FR')
+    expect(pickLocalized(null, 'Only EN', 'fr')).toBe('Only EN')
+    expect(pickLocalized(null, undefined, 'fr')).toBe('')
   })
 
   it('derives initials cleanly with fallback', () => {
-    assert.equal(getInitials('Armel Joël Songho'), 'AJ')
-    assert.equal(getInitials('Ada'), 'AD')
-    assert.equal(getInitials('   ', 'PF'), 'PF')
-    assert.equal(getInitials(null, 'PF'), 'PF')
+    expect(getInitials('Armel Joël Songho')).toBe('AJ')
+    expect(getInitials('Ada')).toBe('AD')
+    expect(getInitials('   ', 'PF')).toBe('PF')
+    expect(getInitials(null, 'PF')).toBe('PF')
   })
 
   it('parses tech stack strings with multiple separators', () => {
-    assert.deepEqual(parseTechStack('Java, Spring Boot · React | PostgreSQL'), [
+    expect(parseTechStack('Java, Spring Boot · React | PostgreSQL')).toEqual([
       'Java',
       'Spring Boot',
       'React',
       'PostgreSQL',
     ])
-    assert.deepEqual(parseTechStack(null), [])
+    expect(parseTechStack(null)).toEqual([])
   })
 
   it('formats date ranges for ongoing and completed periods', () => {
     const ongoing = formatDateRange('2025-10-01', null, true, 'en', 'Present')
-    assert.match(ongoing, /2025 — Present$/)
+    expect(ongoing).toMatch(/2025 — Present$/)
 
     const sameMonth = formatDateRange('2026-07-21', '2026-07-22', false, 'en', 'Present')
-    assert.ok(!sameMonth.includes('—'))
+    expect(sameMonth).not.toContain('—')
   })
 
-  it('identifies admin API URLs accurately', () => {
-    assert.equal(isAdminRequestUrl('/admin/projects'), true)
-    assert.equal(isAdminRequestUrl('admin/profile'), true)
-    assert.equal(isAdminRequestUrl('http://localhost:8080/api/admin/skills'), true)
-    assert.equal(isAdminRequestUrl('/public/projects'), false)
-    assert.equal(isAdminRequestUrl('/auth/login'), false)
-    assert.equal(isAdminRequestUrl(undefined), false)
+  it('identifies admin and authenticated API URLs accurately', () => {
+    expect(isAdminRequestUrl('/admin/projects')).toBe(true)
+    expect(isAdminRequestUrl('admin/profile')).toBe(true)
+    expect(isAdminRequestUrl('http://localhost:8080/api/admin/skills')).toBe(true)
+    expect(isAdminRequestUrl('/public/projects')).toBe(false)
+    expect(isAdminRequestUrl('/auth/login')).toBe(false)
+    expect(isAdminRequestUrl(undefined)).toBe(false)
+
+    expect(isAuthenticatedRequestUrl('/admin/projects')).toBe(true)
+    expect(isAuthenticatedRequestUrl('/auth/me')).toBe(true)
+    expect(isAuthenticatedRequestUrl('/auth/change-password')).toBe(true)
+    expect(isAuthenticatedRequestUrl('/auth/login')).toBe(false)
+    expect(isAuthenticatedRequestUrl('/auth/refresh')).toBe(false)
+    expect(isAuthenticatedRequestUrl('/public/profile')).toBe(false)
   })
 
   it('filters projects by category and search query across skills and localized text', () => {
@@ -95,11 +102,11 @@ describe('portfolio utilities', () => {
       updatedAt: '2026-01-01T00:00:00Z',
     }
 
-    assert.equal(matchesProjectFilters(project, 'ALL', '', 'fr'), true)
-    assert.equal(matchesProjectFilters(project, 'PROFESSIONAL', 'spring', 'en'), true)
-    assert.equal(matchesProjectFilters(project, 'PROFESSIONAL', 'billing', 'en'), true)
-    assert.equal(matchesProjectFilters(project, 'DATA_AI', '', 'en'), false)
-    assert.equal(matchesProjectFilters(project, 'ALL', 'nonexistent', 'fr'), false)
+    expect(matchesProjectFilters(project, 'ALL', '', 'fr')).toBe(true)
+    expect(matchesProjectFilters(project, 'PROFESSIONAL', 'spring', 'en')).toBe(true)
+    expect(matchesProjectFilters(project, 'PROFESSIONAL', 'billing', 'en')).toBe(true)
+    expect(matchesProjectFilters(project, 'DATA_AI', '', 'en')).toBe(false)
+    expect(matchesProjectFilters(project, 'ALL', 'nonexistent', 'fr')).toBe(false)
   })
 
   it('groups only visible skills in canonical category order', () => {
@@ -111,16 +118,10 @@ describe('portfolio utilities', () => {
     ]
 
     const grouped = groupSkillsByCategory(skills)
-    assert.equal(grouped.length, 2)
-    assert.equal(grouped[0].category, 'BACKEND')
-    assert.deepEqual(
-      grouped[0].items.map((item) => item.name),
-      ['Java', 'Spring Boot'],
-    )
-    assert.equal(grouped[1].category, 'TOOLS')
-    assert.deepEqual(
-      grouped[1].items.map((item) => item.name),
-      ['Docker'],
-    )
+    expect(grouped).toHaveLength(2)
+    expect(grouped[0].category).toBe('BACKEND')
+    expect(grouped[0].items.map((item) => item.name)).toEqual(['Java', 'Spring Boot'])
+    expect(grouped[1].category).toBe('TOOLS')
+    expect(grouped[1].items.map((item) => item.name)).toEqual(['Docker'])
   })
 })
