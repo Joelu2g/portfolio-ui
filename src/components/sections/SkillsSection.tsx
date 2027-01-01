@@ -26,19 +26,24 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
         </div>
       ) : (
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {groupedSkills.map((group) => (
+          {groupedSkills.map((group, index) => (
             <div
               key={group.category}
-              className="rounded-2xl border border-border-light bg-surface-light p-6 transition-colors dark:border-border-dark dark:bg-surface-dark"
+              style={{ animationDelay: `${index * 80}ms` }}
+              className="card-float animate-reveal group relative overflow-hidden rounded-2xl border border-petrol-300/65 bg-gradient-to-br from-white via-petrol-50/85 to-emerald-accent-soft/25 p-6 hover:border-petrol-600 dark:border-petrol-600/50 dark:from-surface-dark dark:via-petrol-900/60 dark:to-subtle-dark dark:hover:border-emerald-accent"
             >
-              <h3 className="text-sm font-bold tracking-wide text-ink-light uppercase dark:text-ink-dark">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-petrol-600 via-emerald-accent to-petrol-400"
+              />
+              <h3 className="text-sm font-bold tracking-wide text-petrol-800 uppercase dark:text-emerald-accent">
                 {t(`skills.categories.${group.category}`, { defaultValue: group.category })}
               </h3>
               <div className="mt-4 flex flex-wrap gap-2">
                 {group.items.map((skill) => (
                   <span
                     key={skill.id}
-                    className="rounded-lg border border-border-light bg-canvas-light px-2.5 py-1 font-mono text-xs text-ink-light dark:border-border-dark dark:bg-canvas-dark dark:text-ink-dark"
+                    className="rounded-lg border border-petrol-200/80 bg-white/90 px-2.5 py-1 font-mono text-xs text-petrol-900 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-accent hover:text-petrol-600 dark:border-petrol-700/60 dark:bg-canvas-dark dark:text-ink-dark dark:hover:border-emerald-accent dark:hover:text-emerald-accent"
                   >
                     {skill.name}
                   </span>

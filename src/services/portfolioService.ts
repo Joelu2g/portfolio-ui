@@ -4,6 +4,7 @@ import type {
   Education,
   Experience,
   Project,
+  ProjectCategory,
   PublicPortfolioData,
   PublicProfileResponse,
   Skill,
@@ -52,6 +53,27 @@ export async function fetchPublicPortfolio(): Promise<PublicPortfolioData> {
     experiences,
     educations,
     skills,
+  }
+}
+
+export async function fetchPublicProjects(params?: {
+  category?: ProjectCategory
+  featured?: boolean
+  q?: string
+}): Promise<Project[]> {
+  const { data } = await api.get<Project[]>('/public/projects', { params })
+  return Array.isArray(data) ? data : []
+}
+
+export async function fetchPublicProjectBySlug(slug: string): Promise<Project | null> {
+  try {
+    const { data } = await api.get<Project>(`/public/projects/${encodeURIComponent(slug)}`)
+    return data ?? null
+  } catch (error: unknown) {
+    if (axios.isAxiosError(error) && error.response?.status === 404) {
+      return null
+    }
+    throw error
   }
 }
 

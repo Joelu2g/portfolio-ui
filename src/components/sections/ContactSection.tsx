@@ -47,7 +47,7 @@ export function ContactSection({ profile }: ContactSectionProps) {
   return (
     <section
       id="contact"
-      className="scroll-mt-24 rounded-3xl border border-petrol-600 bg-petrol-700 px-6 py-10 text-white shadow-sm dark:border-border-dark dark:bg-surface-dark sm:px-10 sm:py-12"
+      className="card-float-featured animate-reveal scroll-mt-24 rounded-3xl border border-emerald-accent/35 bg-gradient-to-br from-petrol-600 via-petrol-700 to-petrol-900 px-6 py-10 text-white dark:border-emerald-accent/30 dark:from-petrol-900 dark:via-surface-dark dark:to-canvas-dark sm:px-10 sm:py-12"
     >
       <div className="grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-5">

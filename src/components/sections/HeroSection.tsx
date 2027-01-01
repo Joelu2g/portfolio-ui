@@ -73,18 +73,30 @@ export function HeroSection({
       ) : (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-petrol-600 via-petrol-700 to-petrol-800 dark:from-canvas-dark dark:via-petrol-900/70 dark:to-surface-dark"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-petrol-600 via-petrol-700 to-petrol-900 dark:from-canvas-dark dark:via-petrol-900/75 dark:to-surface-dark"
         />
       )}
 
+      <div
+        aria-hidden="true"
+        className="animate-orb-drift pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-emerald-accent/20 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="animate-glow-pulse pointer-events-none absolute right-0 bottom-0 h-80 w-80 rounded-full bg-petrol-400/20 blur-3xl"
+      />
+
       <div className="relative mx-auto max-w-6xl px-4 pt-12 pb-16 sm:px-6 lg:px-8 lg:pt-16 lg:pb-20">
         <div className="grid items-center gap-10 lg:grid-cols-12">
-          <div className="min-w-0 lg:col-span-7">
+          <div className="animate-reveal min-w-0 lg:col-span-7">
             {(availabilityLabel || location) && (
               <div className="flex flex-wrap items-center gap-2">
                 {availabilityLabel && (
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-petrol-50 backdrop-blur-xs dark:border-border-dark dark:bg-surface-dark/90 dark:text-emerald-accent">
-                    <span className="h-2 w-2 rounded-full bg-emerald-accent" />
+                  <span className="inline-flex items-center gap-2 rounded-full border border-emerald-accent/40 bg-white/12 px-3.5 py-1.5 text-xs font-medium text-petrol-50 backdrop-blur-xs dark:border-emerald-accent/35 dark:bg-surface-dark/90 dark:text-emerald-accent">
+                    <span className="relative flex h-2 w-2">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-accent opacity-75" />
+                      <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-accent" />
+                    </span>
                     <span>{availabilityLabel}</span>
                   </span>
                 )}
@@ -189,8 +201,8 @@ export function HeroSection({
             )}
           </div>
 
-          <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-white/15 bg-petrol-800/75 p-5 shadow-lg backdrop-blur-md dark:border-border-dark dark:bg-surface-dark/90 sm:p-6">
+          <div className="animate-reveal lg:col-span-5" style={{ animationDelay: '120ms' }}>
+            <div className="card-float-featured animate-float-slow rounded-2xl border border-emerald-accent/35 bg-gradient-to-br from-petrol-800/90 via-petrol-900/90 to-petrol-900/95 p-5 backdrop-blur-md dark:border-emerald-accent/30 dark:from-petrol-900/85 dark:via-surface-dark/95 dark:to-canvas-dark/95 sm:p-6">
               <div className="flex items-center justify-between border-b border-white/10 pb-3.5 dark:border-border-dark">
                 <div className="flex items-center gap-2">
                   <span className="h-2.5 w-2.5 rounded-full bg-emerald-accent" />
@@ -257,7 +269,10 @@ export function HeroSection({
           </div>
         </div>
 
-        <div className="mt-12 grid grid-cols-2 gap-4 rounded-2xl border border-white/15 bg-petrol-800/75 p-5 backdrop-blur-md dark:border-border-dark dark:bg-surface-dark/90 lg:grid-cols-4 lg:gap-6 lg:p-6">
+        <div
+          style={{ animationDelay: '200ms' }}
+          className="card-float animate-reveal mt-12 grid grid-cols-2 gap-4 rounded-2xl border border-emerald-accent/30 bg-gradient-to-r from-petrol-800/85 via-petrol-900/80 to-petrol-800/85 p-5 backdrop-blur-md dark:border-emerald-accent/25 dark:from-surface-dark/95 dark:via-petrol-900/75 dark:to-surface-dark/95 lg:grid-cols-4 lg:gap-6 lg:p-6"
+        >
           <div className="flex items-center gap-3.5">
             <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-emerald-accent dark:bg-subtle-dark">
               <FolderCodeIcon className="h-5 w-5" />

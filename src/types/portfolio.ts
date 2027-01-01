@@ -133,6 +133,7 @@ export interface Project {
   githubUrl: string | null
   liveUrl: string | null
   imageUrl: string | null
+  architectureDiagram: string | null
   featured: boolean
   published: boolean
   displayOrder: number
@@ -157,10 +158,20 @@ export interface ProjectRequest {
   githubUrl?: string | null
   liveUrl?: string | null
   imageUrl?: string | null
+  architectureDiagram?: string | null
   featured: boolean
   published: boolean
   displayOrder: number
   skillIds?: number[]
+}
+
+export interface ProjectOrderItem {
+  id: number
+  displayOrder: number
+}
+
+export interface ProjectReorderRequest {
+  items: ProjectOrderItem[]
 }
 
 export interface Experience {

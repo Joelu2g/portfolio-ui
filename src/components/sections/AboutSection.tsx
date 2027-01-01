@@ -76,7 +76,7 @@ export function AboutSection({
 
       <div className="mt-8 grid gap-6 lg:grid-cols-12">
         <div className="min-w-0 space-y-6 lg:col-span-7">
-          <div className="rounded-2xl border border-border-light bg-surface-light p-6 dark:border-border-dark dark:bg-surface-dark sm:p-8">
+          <div className="card-float animate-reveal rounded-2xl border border-petrol-300/60 bg-gradient-to-br from-white via-petrol-50/75 to-emerald-accent-soft/25 p-6 hover:border-petrol-600 dark:border-petrol-600/45 dark:from-surface-dark dark:via-petrol-900/55 dark:to-subtle-dark dark:hover:border-emerald-accent sm:p-8">
             {bioParagraphs.length > 0 ? (
               <div className="space-y-4 break-words text-sm leading-relaxed text-muted-light dark:text-muted-dark sm:text-base">
                 {bioParagraphs.map((paragraph, index) => (
@@ -101,12 +101,13 @@ export function AboutSection({
               {t('about.approachTitle')}
             </h3>
             <div className="mt-3 grid gap-4 sm:grid-cols-3">
-              {pillars.map((pillar) => (
+              {pillars.map((pillar, index) => (
                 <div
                   key={pillar.key}
-                  className="rounded-xl border border-border-light bg-surface-light p-4 dark:border-border-dark dark:bg-surface-dark"
+                  style={{ animationDelay: `${(index + 1) * 90}ms` }}
+                  className="card-float animate-reveal group rounded-2xl border border-petrol-300/60 bg-gradient-to-br from-white via-petrol-50/80 to-petrol-100/50 p-4 hover:border-emerald-accent dark:border-petrol-600/45 dark:from-surface-dark dark:via-petrol-900/65 dark:to-subtle-dark dark:hover:border-emerald-accent"
                 >
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-subtle-light text-petrol-600 dark:bg-subtle-dark dark:text-emerald-accent">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-petrol-600 text-white shadow-sm transition-transform duration-300 group-hover:scale-110 group-hover:bg-emerald-accent dark:bg-emerald-accent/20 dark:text-emerald-accent dark:group-hover:bg-emerald-accent dark:group-hover:text-petrol-900">
                     {pillar.icon}
                   </span>
                   <h4 className="mt-3 text-sm font-bold text-ink-light dark:text-ink-dark">
@@ -121,7 +122,10 @@ export function AboutSection({
           </div>
         </div>
 
-        <aside className="rounded-2xl border border-border-light bg-surface-light p-6 dark:border-border-dark dark:bg-surface-dark sm:p-8 lg:col-span-5">
+        <aside
+          style={{ animationDelay: '150ms' }}
+          className="card-float animate-reveal rounded-2xl border border-petrol-300/65 bg-gradient-to-br from-petrol-50/90 via-white to-emerald-accent-soft/30 p-6 hover:border-petrol-600 dark:border-petrol-600/50 dark:from-petrol-900/65 dark:via-surface-dark dark:to-subtle-dark dark:hover:border-emerald-accent sm:p-8 lg:col-span-5"
+        >
           <h3 className="border-b border-border-light pb-3 font-mono text-xs font-semibold tracking-wider text-petrol-600 uppercase dark:border-border-dark dark:text-emerald-accent">
             {t('about.landmarksTitle')}
           </h3>

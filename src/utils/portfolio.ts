@@ -129,6 +129,16 @@ export function isAuthenticatedRequestUrl(url: string | undefined): boolean {
   )
 }
 
+export function slugifyProjectSlug(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .replace(/-{2,}/g, '-')
+}
+
 export function matchesProjectFilters(
   project: Project,
   category: ProjectCategory | 'ALL',
@@ -144,8 +154,13 @@ export function matchesProjectFilters(
   }
 
   const haystack = [
+    project.slug,
     pickLocalized(project.titleFr, project.titleEn, lang),
+    project.titleFr,
+    project.titleEn,
     pickLocalized(project.summaryFr, project.summaryEn, lang),
+    pickLocalized(project.roleFr, project.roleEn, lang),
+    pickLocalized(project.descriptionFr, project.descriptionEn, lang),
     project.techStack ?? '',
     ...project.skills.map((skill) => skill.name),
   ]

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { ArrowRightIcon, FolderCodeIcon } from '../../components/Icons'
 import { fetchCurrentAdmin, logoutAdmin } from '../../services/authService'
 import type { UserAdmin } from '../../types/portfolio'
 
@@ -56,6 +57,27 @@ export function AdminDashboardPage() {
           >
             {t('admin.logout')}
           </button>
+        </div>
+      </div>
+
+      <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="card-float animate-reveal group flex flex-col rounded-2xl border border-petrol-300/65 bg-gradient-to-br from-white via-petrol-50/80 to-emerald-accent-soft/25 p-6 hover:border-petrol-600 dark:border-petrol-600/50 dark:from-surface-dark dark:via-petrol-900/60 dark:to-subtle-dark dark:hover:border-emerald-accent">
+          <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-petrol-600 text-white transition-transform duration-300 group-hover:scale-110 group-hover:bg-emerald-accent dark:bg-emerald-accent/20 dark:text-emerald-accent dark:group-hover:bg-emerald-accent dark:group-hover:text-petrol-900">
+            <FolderCodeIcon className="h-5 w-5" />
+          </span>
+          <h2 className="mt-4 text-base font-bold text-ink-light dark:text-ink-dark">
+            {t('admin.dashboard.manageProjectsTitle')}
+          </h2>
+          <p className="mt-1.5 flex-1 text-xs leading-relaxed text-muted-light dark:text-muted-dark">
+            {t('admin.dashboard.manageProjectsDescription')}
+          </p>
+          <Link
+            to="/admin/projects"
+            className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-petrol-600 transition-colors hover:text-petrol-700 dark:text-emerald-accent dark:hover:text-emerald-accent-hover"
+          >
+            <span>{t('admin.dashboard.manageProjectsCta')}</span>
+            <ArrowRightIcon className="h-3.5 w-3.5" />
+          </Link>
         </div>
       </div>
     </div>

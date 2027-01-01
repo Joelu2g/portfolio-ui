@@ -27,9 +27,9 @@ export function BackgroundSection({
       </h2>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
-        <div className="rounded-2xl border border-border-light bg-surface-light p-6 dark:border-border-dark dark:bg-surface-dark">
+        <div className="card-float animate-reveal rounded-2xl border border-petrol-300/65 bg-gradient-to-br from-white via-petrol-50/80 to-emerald-accent-soft/25 p-6 hover:border-petrol-600 dark:border-petrol-600/50 dark:from-surface-dark dark:via-petrol-900/60 dark:to-subtle-dark dark:hover:border-emerald-accent">
           <div className="flex items-center gap-2.5 border-b border-border-light pb-4 dark:border-border-dark">
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-subtle-light text-petrol-600 dark:bg-subtle-dark dark:text-emerald-accent">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-petrol-600 text-white dark:bg-emerald-accent/20 dark:text-emerald-accent">
               <BriefcaseIcon className="h-4 w-4" />
             </span>
             <h3 className="text-base font-bold text-ink-light dark:text-ink-dark">
@@ -90,9 +90,12 @@ export function BackgroundSection({
           )}
         </div>
 
-        <div className="rounded-2xl border border-border-light bg-surface-light p-6 dark:border-border-dark dark:bg-surface-dark">
+        <div
+          style={{ animationDelay: '100ms' }}
+          className="card-float animate-reveal rounded-2xl border border-petrol-300/65 bg-gradient-to-br from-white via-petrol-50/80 to-emerald-accent-soft/25 p-6 hover:border-petrol-600 dark:border-petrol-600/50 dark:from-surface-dark dark:via-petrol-900/60 dark:to-subtle-dark dark:hover:border-emerald-accent"
+        >
           <div className="flex items-center gap-2.5 border-b border-border-light pb-4 dark:border-border-dark">
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-subtle-light text-petrol-600 dark:bg-subtle-dark dark:text-emerald-accent">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-petrol-600 text-white dark:bg-emerald-accent/20 dark:text-emerald-accent">
               <GraduationCapIcon className="h-4 w-4" />
             </span>
             <h3 className="text-base font-bold text-ink-light dark:text-ink-dark">

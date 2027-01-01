@@ -86,3 +86,140 @@
     flex-direction: column;
   }
 }
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes orbDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(14px, -12px, 0) scale(1.08);
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-reveal {
+  animation: fadeInUp 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-orb-drift {
+  animation: orbDrift 11s ease-in-out infinite;
+}
+
+.animate-glow-pulse {
+  animation: glowPulse 4.5s ease-in-out infinite;
+}
+
+.card-float {
+  transition:
+    transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease;
+  box-shadow:
+    0 14px 32px -14px rgba(15, 76, 92, 0.28),
+    0 4px 12px -4px rgba(15, 76, 92, 0.12);
+}
+
+.card-float:hover {
+  transform: translateY(-7px);
+  box-shadow:
+    0 24px 44px -14px rgba(15, 76, 92, 0.42),
+    0 0 24px -8px rgba(16, 185, 129, 0.3);
+}
+
+.dark .card-float {
+  box-shadow:
+    0 16px 36px -14px rgba(0, 0, 0, 0.72),
+    0 0 18px -10px rgba(16, 185, 129, 0.22);
+}
+
+.dark .card-float:hover {
+  box-shadow:
+    0 28px 54px -14px rgba(0, 0, 0, 0.85),
+    0 0 32px -6px rgba(16, 185, 129, 0.38);
+}
+
+.card-float-featured {
+  background-size: 180% 180%;
+  transition:
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms ease;
+  box-shadow:
+    0 20px 42px -14px rgba(4, 26, 32, 0.58),
+    0 0 24px -10px rgba(16, 185, 129, 0.28);
+}
+
+.card-float-featured:hover {
+  transform: translateY(-9px) scale(1.01);
+  animation: gradientShift 6s ease infinite;
+  box-shadow:
+    0 30px 60px -14px rgba(4, 26, 32, 0.75),
+    0 0 38px -6px rgba(16, 185, 129, 0.48);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-reveal,
+  .animate-float-slow,
+  .animate-orb-drift,
+  .animate-glow-pulse {
+    animation: none !important;
+  }
+
+  .card-float,
+  .card-float-featured {
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .card-float:hover,
+  .card-float-featured:hover {
+    transform: none;
+    animation: none;
+  }
+}

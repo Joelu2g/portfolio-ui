@@ -5,8 +5,10 @@ import { AdminLayout } from './layouts/AdminLayout'
 import { PublicLayout } from './layouts/PublicLayout'
 import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
+import { ProjectDetailPage } from './pages/ProjectDetailPage'
 import { AdminDashboardPage } from './pages/admin/AdminDashboardPage'
 import { AdminLoginPage } from './pages/admin/AdminLoginPage'
+import { AdminProjectsPage } from './pages/admin/AdminProjectsPage'
 
 export function App() {
   return (
@@ -15,6 +17,8 @@ export function App() {
         <Routes>
           <Route element={<PublicLayout />}>
             <Route path="/" element={<HomePage />} />
+            <Route path="/projets/:slug" element={<ProjectDetailPage />} />
+            <Route path="/projects/:slug" element={<ProjectDetailPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
 
@@ -23,6 +27,7 @@ export function App() {
             <Route path="login" element={<AdminLoginPage />} />
             <Route element={<ProtectedRoute />}>
               <Route path="dashboard" element={<AdminDashboardPage />} />
+              <Route path="projects" element={<AdminProjectsPage />} />
             </Route>
             <Route path="*" element={<Navigate to="/admin/dashboard" replace />} />
           </Route>
