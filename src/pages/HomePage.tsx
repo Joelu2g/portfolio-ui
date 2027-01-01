@@ -1,19 +1,18 @@
 import { useTranslation } from 'react-i18next'
 import { RefreshIcon } from '../components/Icons'
+import { AboutSection } from '../components/sections/AboutSection'
 import { BackgroundSection } from '../components/sections/BackgroundSection'
 import { ContactSection } from '../components/sections/ContactSection'
 import { HeroSection } from '../components/sections/HeroSection'
 import { ProjectsSection } from '../components/sections/ProjectsSection'
 import { SkillsSection } from '../components/sections/SkillsSection'
 import { usePortfolio } from '../context/portfolio-context'
-import { normalizeLanguage, pickLocalized } from '../utils/portfolio'
+import { normalizeLanguage } from '../utils/portfolio'
 
 export function HomePage() {
   const { t, i18n } = useTranslation()
   const { data, loading, error, refresh } = usePortfolio()
   const lang = normalizeLanguage(i18n.resolvedLanguage)
-
-  const bio = data.profile ? pickLocalized(data.profile.bioFr, data.profile.bioEn, lang) : ''
 
   if (loading) {
     return (
@@ -62,17 +61,13 @@ export function HomePage() {
       />
 
       <div className="mx-auto max-w-6xl space-y-20 px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-        <section id="about" className="scroll-mt-24">
-          <p className="font-mono text-xs font-semibold tracking-wider text-petrol-600 uppercase dark:text-emerald-accent">
-            {t('about.eyebrow')}
-          </p>
-          <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-ink-light dark:text-ink-dark sm:text-3xl">
-            {t('about.title')}
-          </h2>
-          <div className="mt-6 rounded-2xl border border-border-light bg-surface-light p-6 text-sm leading-relaxed text-muted-light dark:border-border-dark dark:bg-surface-dark dark:text-muted-dark sm:p-8">
-            {bio || t('about.empty')}
-          </div>
-        </section>
+        <AboutSection
+          profile={data.profile}
+          experiences={data.experiences}
+          educations={data.educations}
+          skills={data.skills}
+          lang={lang}
+        />
 
         <ProjectsSection projects={data.projects} lang={lang} />
 

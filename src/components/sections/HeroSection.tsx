@@ -79,7 +79,7 @@ export function HeroSection({
 
       <div className="relative mx-auto max-w-6xl px-4 pt-12 pb-16 sm:px-6 lg:px-8 lg:pt-16 lg:pb-20">
         <div className="grid items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             {(availabilityLabel || location) && (
               <div className="flex flex-wrap items-center gap-2">
                 {availabilityLabel && (
@@ -108,7 +108,7 @@ export function HeroSection({
                   </p>
                 )}
                 {bio && (
-                  <p className="mt-5 max-w-xl text-base leading-relaxed text-petrol-50/90 dark:text-muted-dark">
+                  <p className="mt-5 max-w-xl break-words text-base leading-relaxed text-petrol-50/90 dark:text-muted-dark">
                     {bio}
                   </p>
                 )}
